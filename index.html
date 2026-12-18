@@ -85,12 +85,14 @@ input{font:inherit;color:inherit}
 .field .v{display:flex;align-items:baseline;gap:6px;color:var(--acc2);margin-top:6px}
 .field .pre{font-size:18px;opacity:.75}
 .field .suf{font-size:18px;opacity:.75}
-.field input{width:100%;min-width:0;border:0;outline:0;background:transparent;font-size:28px;font-weight:500;letter-spacing:-.02em;color:var(--acc2);padding:0}
+.field input[data-k="x"]{flex:0 0 auto;width:3ch}
+.field input{flex:1;width:100%;min-width:0;border:0;outline:0;background:transparent;font-size:28px;font-weight:500;letter-spacing:-.02em;color:var(--acc2);padding:0}
 .field .h{font-size:12.5px;color:var(--g2);margin-top:4px;min-height:18px}
 
 /* embudo */
 .fn{border-top:1px solid var(--line)}
-.row{display:grid;grid-template-columns:200px minmax(0,1fr) 128px 168px;column-gap:20px;align-items:center}
+.row{display:grid;grid-template-columns:170px minmax(0,1fr) 104px 156px;column-gap:18px;align-items:center}
+.row.st .barw{grid-column:2/4}
 .row.hd{font-size:12.5px;color:var(--g2);padding:12px 0 10px}
 .row.st{padding:6px 0}
 .row.side{padding:12px 0}
@@ -374,7 +376,7 @@ function field(path, label, kind, cls){
   const t = S.tabs[cur];
   const pre = kind==='money' ? (t.cur==='CLP' ? '$' : 'USD') : '';
   return `<label class="field ${cls||''}"><div class="l">${label}</div>
-    <div class="v">${pre ? `<span class="pre">${pre}</span>` : ''}<input inputmode="decimal" data-p="${path}" data-k="${kind}" autocomplete="off"></div>
+    <div class="v">${pre ? `<span class="pre">${pre}</span>` : ''}<input inputmode="decimal" data-p="${path}" data-k="${kind}" autocomplete="off">${kind==='x' ? '<span class="suf">x</span>' : ''}</div>
     <div class="h" data-o="${path}.h"></div></label>`;
 }
 function pct(path, mk){ return `<label class="pct${mk?' mk':''}"><input inputmode="decimal" data-p="${path}" data-k="pct" autocomplete="off"><span>%</span></label>`; }
@@ -383,7 +385,7 @@ function funnelHTML(b){
   const d = DEF[cur], K = KIND[d.kind], names = ['Registros'].concat(K.steps);
   const hd = `<div class="row hd"><div>Etapa</div><div>${b==='fwd' ? 'Personas en cada paso' : 'Lo que necesitas en cada paso'}</div><div>% mercado</div><div>Tu % vs. mercado</div></div>`;
   const side = (nm, o, path, note, pos) => `<div class="row side ${pos}"><div class="nm">${nm}</div><div class="num" data-o="${b}.${o}"></div><div class="mkc">${pct(path)}</div><div class="note">${note}</div></div>`;
-  const stage = i => `<div class="row st"><div class="nm">${names[i]}</div><div class="barw"><div class="bar${i===3?' last':''}" data-bar="${b}.${i}"></div></div><div></div><div></div></div>`;
+  const stage = i => `<div class="row st"><div class="nm">${names[i]}</div><div class="barw"><div class="bar${i===3?' last':''}" data-bar="${b}.${i}"></div></div><div></div></div>`;
   const conn = i => `<div class="row cn"><div class="ar">${b==='fwd'?'↓':'↑'}</div><div class="tx">${pct(b+'.p.'+i)}<span>${K.conn[i]}</span></div><div class="mkc">${pct(b+'.m.'+i, true)}</div><div><span class="badge" data-badge="${b}.${i}"></span></div></div>`;
   let h = hd;
   if(b==='fwd'){
