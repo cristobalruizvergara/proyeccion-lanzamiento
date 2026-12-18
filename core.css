@@ -32,15 +32,15 @@ button{cursor:pointer}
 .tab[aria-selected="true"]{background:var(--page);color:var(--ink)}
 
 /* fila de controles */
-.ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:20px 0 4px}
+.ctrl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:20px 0 4px}
 .ctrl .sp{flex:1}
 .seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:12px;padding:3px}
-.seg button{border:0;background:transparent;padding:8px 14px;border-radius:9px;font-size:14.5px;color:var(--g1);white-space:nowrap}
+.seg button{border:0;background:transparent;padding:7px 12px;border-radius:9px;font-size:14px;color:var(--g1);white-space:nowrap}
 .seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
 .seg.cur button[aria-pressed="true"]{background:var(--tint);color:var(--acc2)}
-.dolar{display:inline-flex;align-items:center;gap:4px;font-size:14px;color:var(--g1);background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.dolar{display:inline-flex;align-items:center;gap:4px;font-size:14px;color:var(--g1);background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
 .dolar input{width:58px;border:0;outline:0;background:transparent;color:var(--acc2);font-weight:500}
-.lnk{border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 14px;font-size:14px}
+.lnk{border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;font-size:14px;white-space:nowrap}
 .lnk:hover{border-color:var(--g3)}
 .lnk.pri{background:var(--acc);border-color:var(--acc);color:#fff}
 .lnk.pri:hover{background:var(--acc2)}

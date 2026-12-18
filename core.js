@@ -32,11 +32,11 @@ const DEF = {
 };
 const ORDER = ['webinar-semanal','high','mid','low','parcelas'];
 const KIND = {
-  high:{steps:['En vivo','Agendan','Compran'], of:['de los registros','de los que ven el vivo','de los que agendan'],
+  high:{steps:['En vivo','Agendan','Compran'], of:['de los registros','del vivo','de los que agendan'],
     src:[['Agenda · 20 %','Curso: 15-20 % de los que ven el vivo (10 % si filtras mucho).'],['Compra de las agendas · 30 %','Curso: cierre de 20-30 %.']]},
-  checkout:{steps:['En vivo','Abren el checkout','Compran'], of:['de los registros','de los que ven el vivo','de los que abren el checkout'],
+  checkout:{steps:['En vivo','Abren el checkout','Compran'], of:['de los registros','del vivo','de los que lo abren'],
     src:[['Checkout · 6 % y 50 %','Referencia de mercado: 6 % del vivo abre el checkout y 1-3 % del vivo compra (3 % es bien).']]},
-  reserva:{steps:['En vivo','Reservan','Compran'], of:['de los registros','de los que ven el vivo','de los que reservan'],
+  reserva:{steps:['En vivo','Reservan','Compran'], of:['de los registros','del vivo','de los que reservan'],
     src:[['Reserva · 5 % y 75 %','Lanzamientos inmobiliarios de Criver: de cada 4 reservas, unas 3 compran.']]}
 };
 const SRC_BASE = [
