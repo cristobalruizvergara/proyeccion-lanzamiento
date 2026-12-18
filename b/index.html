@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proyección de números del lanzamiento · B · Criver</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="../favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../core.css">
+<style>
+/* Propuesta B · Pones / Sale: a la izquierda lo que llenas, a la derecha lo que da */
+.head{margin:20px 0 18px}
+.head h1{font-size:28px}
+.head p{margin:6px 0 0;color:var(--g1);font-size:15px;max-width:760px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 26px}
+.card h2{font-size:15px;color:var(--g2);font-weight:400;letter-spacing:0;margin-bottom:12px}
+.card h2 b{font-weight:500;color:var(--ink)}
+
+.put .f{display:grid;grid-template-columns:1fr 210px;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.put .f:last-child{border-bottom:0}
+.put .f .l{font-size:15px}
+.put .f .h{display:block;font-size:12px;color:var(--g2)}
+.put .f .in{font-size:20px;padding:8px 12px;justify-content:flex-start}
+.put .f .in.x input{width:100%}
+.put .sep{height:18px}
+.put .pr{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.put .pr:last-child{border-bottom:0}
+.put .pr .l{font-size:15px}
+.put .pr .l small{display:block;font-size:12.5px;color:var(--g2)}
+.put .pr .in{font-size:18px}
+.put .pr .mk{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--g2);justify-content:flex-end;min-width:220px}
+.put .pr .mk .in{font-size:14px;padding:4px 8px}
+.put .pr .mk .badge{font-size:12px;padding:2px 7px}
+
+.get{background:var(--navy);border-color:var(--navy);color:#fff;position:sticky;top:16px}
+.get h2{color:#9FB3D9}
+.get h2 b{color:#fff}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.12)}
+.kpi .k{font-size:13px;color:#9FB3D9}
+.kpi .v{font-size:30px;font-weight:500;letter-spacing:-.025em;margin-top:2px;line-height:1.1;overflow-wrap:anywhere}
+.kpi .big .v{font-size:56px;line-height:1}
+.kpi .s{font-size:13px;color:#9FB3D9;margin-top:4px}
+.kpi .ok.si{color:#6EE7A0}.kpi .ok.no{color:#FCA5A5}
+.list{padding:16px 0 6px}
+.list .t{font-size:13px;color:#9FB3D9;margin-bottom:6px}
+.list .r{display:flex;align-items:baseline;gap:10px;padding:7px 0;font-size:16px}
+.list .r .dots{flex:1;border-bottom:1px dotted rgba(255,255,255,.22);transform:translateY(-4px)}
+.list .r .n{font-weight:500;font-size:18px}
+.list .r.side{color:#9FB3D9;font-size:14.5px}
+.list .r.side .n{font-size:15px;font-weight:400}
+.list .r.last .n{color:#93C5FD;font-size:22px}
+.mkline{margin-top:10px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mkline .k{font-size:12px;color:#9FB3D9}
+.mkline .v{font-size:17px;font-weight:500}
+.mkline .cap{grid-column:1/-1;font-size:13px;color:#9FB3D9}
+.mkline .ok{font-size:12px}.mkline .ok.si{color:#6EE7A0}.mkline .ok.no{color:#FCA5A5}
+.other{font-size:13.5px;color:#9FB3D9;margin-top:12px}
+.other b{color:#fff;font-weight:500}
+.srcs{border-top:0;padding-top:0}
+.srcwrap{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 26px;margin-top:18px}
+
+@media (max-width:900px){
+  .cols{grid-template-columns:1fr}
+  .get{position:static}
+  .put .f{grid-template-columns:1fr 170px}
+  .put .pr{grid-template-columns:1fr auto}
+  .put .pr .mk{grid-column:1/-1;justify-content:flex-start;min-width:0}
+  .kpi .big .v{font-size:46px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="bar"><span class="brand"><span class="logo" aria-hidden="true"></span>Criver</span><span class="ttl">Proyección de números del lanzamiento</span><span class="hint">Propuesta B · Pones y sale · cambia lo azul y todo se recalcula</span></div>
+  <nav class="tabs" id="tabs"></nav>
+</div></header>
+<main class="wrap" id="app"></main>
+<footer class="wrap">Criver · tus cambios quedan guardados en este navegador.</footer>
+<script src="../core.js"></script>
+<script>
+window.render = v => {
+  $('#tabs').innerHTML = H.tabs();
+  const rev = v.md === 'rev';
+  const pctRows = v.rows.filter(w => w.pct);
+  const listRows = rev ? v.rows.slice(0,5).reverse().concat(v.rows[5]) : v.rows;
+  $('#app').innerHTML = `
+    <div class="ctrl">${H.mode()}${H.cur()}<span class="sp"></span>${H.dolar()}${H.acts()}</div>
+    <div class="head"><h1>${esc(rev ? 'Al revés: desde la meta de facturación' : v.d.title)}</h1><p data-o="desc"></p></div>
+    <div class="cols">
+      <section class="card put">
+        <h2><b>Lo que pones</b> · la plata</h2>
+        ${v.inputs.map(([p,l,k]) => `<div class="f"><div class="l">${esc(l)}<span class="h" data-o="h.${p}"></span></div>${H.input(p, k)}</div>`).join('')}
+        <div class="sep"></div>
+        <h2><b>Lo que pones</b> · los % del embudo</h2>
+        ${pctRows.map(w => `<div class="pr">
+            <div class="l">${esc(w.name)}<small>${esc(w.of)}</small></div>
+            ${H.input(w.pct, 'pct')}
+            <div class="mk">${w.mkp ? 'mercado ' + H.input(w.mkp, 'pct', 'gray') + ` <span data-o="row.${w.id}.badge"></span>` : esc(w.note || 'conversión de la landing')}</div>
+          </div>`).join('')}
+      </section>
+      <section class="card get">
+        <h2><b>Lo que sale</b></h2>
+        <div class="kpi">
+          <div class="big"><div class="k" data-o="lab.0"></div><div class="v" data-o="res.0"></div></div>
+          <div><div class="k" data-o="lab.1"></div><div class="v" data-o="res.1"></div><div class="s" data-o="res.sub1"></div></div>
+          <div><div class="k" data-o="lab.2"></div><div class="v" data-o="res.2"></div><div class="s"><span data-o="ok"></span></div></div>
+          <div><div class="k" data-o="lab.3"></div><div class="v" data-o="res.3"></div></div>
+        </div>
+        <div class="list">
+          <div class="t">${rev ? 'Personas que necesitas' : 'Personas en cada paso'}</div>
+          ${listRows.map(w => `<div class="r${w.side ? ' side' : ''}${w.last ? ' last' : ''}"><span>${esc(w.name)}</span><span class="dots"></span><span class="n" data-o="row.${w.id}.val"></span></div>`).join('')}
+        </div>
+        <div class="other"><span data-o="lab.4"></span>: <b data-o="res.4"></b></div>
+        <div class="mkline">
+          <div class="cap">Con los % de mercado</div>
+          <div><div class="k" data-o="lab.0"></div><div class="v" data-o="mk.0"></div></div>
+          <div><div class="k" data-o="lab.1"></div><div class="v" data-o="mk.1"></div></div>
+          <div><div class="k" data-o="lab.2"></div><div class="v" data-o="mk.2"></div><span data-o="mkok"></span></div>
+        </div>
+      </section>
+    </div>
+    <div class="srcwrap">${H.src(v)}</div>`;
+};
+draw();
+</script>
+</body>
+</html>

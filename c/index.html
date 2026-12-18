@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proyección de números del lanzamiento · C · Criver</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="../favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../core.css">
+<style>
+/* Propuesta C · Tú vs. mercado: tus números y los del mercado en columnas, resultado en la misma tabla */
+.head{margin:20px 0 16px}
+.head h1{font-size:28px}
+.head p{margin:6px 0 0;color:var(--g1);font-size:15px;max-width:760px}
+.inputs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.inputs .c{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px 10px}
+.inputs .l{font-size:13px;color:var(--g1);margin-bottom:6px}
+.inputs .in{display:flex;font-size:24px;letter-spacing:-.02em;padding:8px 10px}
+.inputs .in.x input{width:100%}
+.inputs .h{display:block;font-size:12px;color:var(--g2);margin-top:5px;min-height:15px}
+
+.box{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+table{border-collapse:collapse;width:100%}
+.cmp th{font-weight:400;font-size:13px;color:var(--g1);text-align:left;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:#FAFBFC}
+.cmp th.r,.cmp td.r{text-align:right}
+.cmp th.you{background:var(--acc);color:#fff}
+.cmp th.mkt{background:#F2F4F7}
+.cmp td{padding:10px 18px;border-bottom:1px solid var(--line);font-size:15.5px;vertical-align:middle}
+.cmp td.nm{font-weight:500;width:220px}
+.cmp td.nm small{display:block;font-weight:400;font-size:12.5px;color:var(--g2)}
+.cmp td.you{background:#F5F8FF;font-size:21px;font-weight:500;letter-spacing:-.01em;color:var(--ink);width:200px}
+.cmp td.mkv{background:#FAFBFC;font-size:17px;color:var(--g1);width:200px}
+.cmp td.pc{width:190px;white-space:nowrap}
+.cmp td.pc .badge{margin-left:6px;font-size:12px;padding:2px 6px}
+.cmp td.pm{width:120px;color:var(--g1)}
+.cmp tr.side td{color:var(--g1)}
+.cmp tr.side td.nm{font-weight:400}
+.cmp tr.side td.you{font-size:17px;font-weight:400}
+.cmp tr.last td.you{color:var(--acc2);font-size:24px}
+.cmp tr.cap td{background:var(--navy);color:#9FB3D9;font-size:13px;padding:10px 18px;border-bottom:0}
+.cmp tr.cap td.you,.cmp tr.cap td.mkv{background:var(--navy)}
+.cmp tr.rs td{border-bottom:1px solid var(--line)}
+.cmp tr.rs td.nm{font-weight:500}
+.cmp tr.rs td.you{font-size:24px;color:var(--ink)}
+.cmp tr.rs td.mkv{font-size:18px;color:var(--ink)}
+.cmp tr.rs td .s{display:block;font-size:12.5px;font-weight:400;color:var(--g2);margin-top:2px}
+.cmp tr.rs:last-child td{border-bottom:0}
+.legend{font-size:13px;color:var(--g2);margin:10px 2px 0;display:flex;gap:14px;flex-wrap:wrap}
+.legend .badge{font-size:12px;padding:2px 6px}
+.srcwrap{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 26px;margin-top:18px}
+.srcwrap .srcs{margin:0;border:0;padding:0}
+
+@media (max-width:860px){
+  .inputs{grid-template-columns:1fr 1fr}
+  .box{overflow-x:auto}
+  .cmp{min-width:780px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="bar"><span class="brand"><span class="logo" aria-hidden="true"></span>Criver</span><span class="ttl">Proyección de números del lanzamiento</span><span class="hint">Propuesta C · Tú vs. mercado · cambia lo azul y todo se recalcula</span></div>
+  <nav class="tabs" id="tabs"></nav>
+</div></header>
+<main class="wrap" id="app"></main>
+<footer class="wrap">Criver · tus cambios quedan guardados en este navegador.</footer>
+<script src="../core.js"></script>
+<script>
+window.render = v => {
+  $('#tabs').innerHTML = H.tabs();
+  const rev = v.md === 'rev';
+  const rows = rev ? v.rows.slice(0,5).reverse().concat(v.rows[5]) : v.rows;
+  const row = w => `<tr class="${w.side ? 'side' : ''}${w.last ? ' last' : ''}">
+      <td class="nm">${esc(w.name)}${w.pct ? `<small>${esc(w.of)}</small>` : ''}</td>
+      <td class="pc">${w.pct ? H.input(w.pct, 'pct') : ''}${w.mkp ? `<span data-o="row.${w.id}.badge"></span>` : ''}</td>
+      <td class="you r" data-o="row.${w.id}.val"></td>
+      <td class="pm">${w.mkp ? H.input(w.mkp, 'pct', 'gray') : `<span data-o="row.${w.id}.mkpct"></span>`}</td>
+      <td class="mkv r" data-o="row.${w.id}.mk"></td>
+    </tr>`;
+  const rs = i => `<tr class="rs">
+      <td class="nm" data-o="lab.${i}"></td><td></td>
+      <td class="you r"><span data-o="res.${i}"></span>${i === 1 ? '<span class="s" data-o="res.sub1"></span>' : ''}${i === 2 ? '<span class="s"><span data-o="ok"></span></span>' : ''}</td>
+      <td></td>
+      <td class="mkv r"><span data-o="mk.${i}"></span>${i === 1 ? '<span class="s" data-o="mk.sub1"></span>' : ''}${i === 2 ? '<span class="s"><span data-o="mkok"></span></span>' : ''}</td>
+    </tr>`;
+  $('#app').innerHTML = `
+    <div class="ctrl">${H.mode()}${H.cur()}<span class="sp"></span>${H.dolar()}${H.acts()}</div>
+    <div class="head"><h1>${esc(rev ? 'Al revés: desde la meta de facturación' : v.d.title)}</h1><p data-o="desc"></p></div>
+    <div class="inputs">${v.inputs.map(([p,l,k]) => `<div class="c"><div class="l">${esc(l)}</div>${H.input(p, k)}<span class="h" data-o="h.${p}"></span></div>`).join('')}</div>
+    <div class="box"><table class="cmp">
+      <thead><tr><th>Etapa</th><th>Tu %</th><th class="you r">${rev ? 'Necesitas con tus %' : 'Con tus %'}</th><th class="mkt">% mercado</th><th class="mkt r">${rev ? 'Necesitas con mercado' : 'Con % de mercado'}</th></tr></thead>
+      <tbody>
+        ${rows.map(row).join('')}
+        <tr class="cap"><td colspan="2">Resultado</td><td class="you r">Tú</td><td></td><td class="mkv r">Mercado</td></tr>
+        ${[0,1,2,3,4].map(rs).join('')}
+      </tbody>
+    </table></div>
+    <div class="legend"><span class="badge up">▲ sobre mercado</span><span class="badge eq">● en mercado</span><span class="badge dn">▼ bajo mercado</span><span>Tu % comparado con el % de mercado (más de 10 % de diferencia).</span></div>
+    <div class="srcwrap">${H.src(v)}</div>`;
+};
+window.onPaint = v => {
+  // en esta propuesta el badge va solo con el símbolo, la leyenda está abajo
+  v.rows.forEach(w => $$(`[data-o="row.${w.id}.badge"]`).forEach(el => { el.textContent = (w.badge[1] || '').slice(0,1); el.title = w.badge[1]; }));
+};
+draw();
+</script>
+</body>
+</html>
