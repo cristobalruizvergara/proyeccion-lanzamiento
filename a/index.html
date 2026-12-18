@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" href="../favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../core.css?v=3">
+<link rel="stylesheet" href="../core.css?v=4">
 <style>
 /* Propuesta A · Planilla: una sola tabla, celdas azules, banda de resultados como la del Sheet */
 .paper{background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px 32px 26px;margin-top:16px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
@@ -57,12 +57,31 @@ table{border-collapse:collapse;width:100%}
 
 @media (max-width:860px){
   .paper{padding:20px 14px;border-radius:14px}
-  .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-  .grid{min-width:760px}
+  .head h1{font-size:24px}
   .nums,.res{display:block}
   .nums tbody,.res tbody{display:grid;grid-template-columns:1fr 1fr;gap:0}
   .nums tr,.res tr{display:contents}
-  .res{border-radius:14px;overflow:hidden}
+  .nums tr:first-child,.res tr:first-child{display:none}
+  .nums td::before{content:attr(data-l);display:block;font-size:12px;color:var(--g1);padding:9px 12px 0}
+  .nums .in{font-size:19px;padding:6px 12px 10px}
+  .nums .h{padding:0 12px 8px}
+  .res{border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .res td.v{padding:12px 14px;font-size:21px}
+  .res td.v::before{content:attr(data-l);display:block;font-size:12px;font-weight:400;letter-spacing:0;color:#9FB3D9;margin-bottom:2px}
+  .res td.v:first-child{border-top-left-radius:14px}
+  .res td.mkl{display:none}
+  .res td.mkl:first-child{display:block;grid-column:1/-1;border:0;padding:12px 14px 0}
+  .res td.mv{padding:6px 14px 10px;font-size:15px;border:0;border-radius:0!important}
+  .res td.mv::before{content:attr(data-l);display:block;font-size:11.5px;font-weight:400;color:var(--g2)}
+  .grid td,.grid th{padding:8px 7px}
+  .grid td.p .of,.grid td.p .note,.grid td.vs,.grid th:nth-child(5){display:none}
+  .grid td.nm{width:auto;font-size:14px}
+  .grid td.p,.grid td.mk,.grid td.n{width:auto}
+  .grid td.n{font-size:18px}
+  .grid tr.last td.n{font-size:20px}
+  .grid .in{font-size:14px;padding:5px 6px}
+  .grid .in.pct input{width:2em}
+  .grid th{font-size:12px}
 }
 </style>
 </head>
@@ -73,7 +92,7 @@ table{border-collapse:collapse;width:100%}
 </div></header>
 <main class="wrap" id="app"></main>
 <footer class="wrap">Criver · tus cambios quedan guardados en este navegador.</footer>
-<script src="../core.js?v=3"></script>
+<script src="../core.js?v=4"></script>
 <script>
 window.render = v => {
   $('#tabs').innerHTML = H.tabs();
@@ -93,7 +112,7 @@ window.render = v => {
       <div class="head"><div><h1>${esc(rev ? 'Al revés: desde la meta de facturación' : v.d.title)}</h1><p data-o="desc"></p></div></div>
       <table class="nums"><tbody>
         <tr>${v.inputs.map(([p,l]) => `<th>${esc(l)}</th>`).join('')}</tr>
-        <tr>${v.inputs.map(([p,l,k]) => `<td>${H.input(p, k)}<span class="h" data-o="h.${p}"></span></td>`).join('')}</tr>
+        <tr>${v.inputs.map(([p,l,k]) => `<td data-l="${esc(l)}">${H.input(p, k)}<span class="h" data-o="h.${p}"></span></td>`).join('')}</tr>
       </tbody></table>
       <div class="scroll"><table class="grid">
         <thead><tr><th>Etapa</th><th>Tu %</th><th class="r">${rev ? 'Personas que necesitas' : 'Personas en cada paso'}</th><th>% mercado</th><th>Tu % vs. mercado</th></tr></thead>
@@ -101,9 +120,9 @@ window.render = v => {
       </table></div>
       <table class="res"><tbody>
         <tr>${v.lab.map((l,i) => `<th data-o="lab.${i}"></th>`).join('')}</tr>
-        <tr>${v.lab.map((l,i) => `<td class="v"><span data-o="res.${i}"></span>${i === 1 ? '<span class="s" data-o="res.sub1"></span>' : ''}${i === 2 ? '<span class="s"><span data-o="ok"></span></span>' : ''}</td>`).join('')}</tr>
+        <tr>${v.lab.map((l,i) => `<td class="v" data-l="${esc(l)}"><span data-o="res.${i}"></span>${i === 1 ? '<span class="s" data-o="res.sub1"></span>' : ''}${i === 2 ? '<span class="s"><span data-o="ok"></span></span>' : ''}</td>`).join('')}</tr>
         <tr>${v.lab.map((l,i) => `<td class="mkl">${i === 0 ? 'Con los % de mercado' : ''}</td>`).join('')}</tr>
-        <tr>${v.lab.map((l,i) => `<td class="mv"><span data-o="mk.${i}"></span>${i === 2 ? '<span data-o="mkok"></span>' : ''}</td>`).join('')}</tr>
+        <tr>${v.lab.map((l,i) => `<td class="mv" data-l="${esc(l)}"><span data-o="mk.${i}"></span>${i === 2 ? '<span data-o="mkok"></span>' : ''}</td>`).join('')}</tr>
       </tbody></table>
       ${H.src(v)}
     </section>`;

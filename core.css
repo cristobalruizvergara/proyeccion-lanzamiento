@@ -75,7 +75,8 @@ button{cursor:pointer}
 #toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:10}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 
-footer{color:var(--g2);font-size:13px;padding:28px 0 44px}
+footer{color:var(--g2);font-size:13px}
+footer.wrap{padding-top:24px;padding-bottom:44px}
 
 @media (max-width:720px){
   .wrap{padding:0 16px}

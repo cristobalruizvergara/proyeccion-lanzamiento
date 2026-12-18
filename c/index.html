@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" href="../favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../core.css?v=3">
+<link rel="stylesheet" href="../core.css?v=4">
 <style>
 /* Propuesta C · Tú vs. mercado: tus números y los del mercado en columnas, resultado en la misma tabla */
 .head{margin:20px 0 16px}
@@ -53,9 +53,23 @@ table{border-collapse:collapse;width:100%}
 .srcwrap .srcs{margin:0;border:0;padding:0}
 
 @media (max-width:860px){
-  .inputs{grid-template-columns:1fr 1fr}
-  .box{overflow-x:auto}
-  .cmp{min-width:780px}
+  .head h1{font-size:24px}
+  .inputs{grid-template-columns:1fr 1fr;gap:10px}
+  .inputs .c{padding:10px 10px 8px}
+  .inputs .in{font-size:19px;padding:7px 8px}
+  .cmp td,.cmp th{padding:9px 7px}
+  .cmp th{font-size:12px}
+  .cmp td.nm small,.cmp td.pm,.cmp th.mkt:not(.r),.cmp td.pc .badge{display:none}
+  .cmp td.nm{width:auto;font-size:14px}
+  .cmp td.pc,.cmp td.you,.cmp td.mkv{width:auto}
+  .cmp td.you{font-size:18px}
+  .cmp tr.last td.you{font-size:20px}
+  .cmp td.mkv{font-size:15px}
+  .cmp tr.rs td.you{font-size:17px}
+  .cmp tr.rs td.mkv{font-size:15px}
+  .cmp .in{font-size:14px;padding:5px 6px}
+  .cmp .in.pct input{width:2em}
+  .cmp tr.cap td{padding:9px 7px}
 }
 </style>
 </head>
@@ -66,7 +80,7 @@ table{border-collapse:collapse;width:100%}
 </div></header>
 <main class="wrap" id="app"></main>
 <footer class="wrap">Criver · tus cambios quedan guardados en este navegador.</footer>
-<script src="../core.js?v=3"></script>
+<script src="../core.js?v=4"></script>
 <script>
 window.render = v => {
   $('#tabs').innerHTML = H.tabs();
@@ -82,7 +96,7 @@ window.render = v => {
   const rs = i => `<tr class="rs">
       <td class="nm" data-o="lab.${i}"></td><td></td>
       <td class="you r"><span data-o="res.${i}"></span>${i === 1 ? '<span class="s" data-o="res.sub1"></span>' : ''}${i === 2 ? '<span class="s"><span data-o="ok"></span></span>' : ''}</td>
-      <td></td>
+      <td class="pm"></td>
       <td class="mkv r"><span data-o="mk.${i}"></span>${i === 1 ? '<span class="s" data-o="mk.sub1"></span>' : ''}${i === 2 ? '<span class="s"><span data-o="mkok"></span></span>' : ''}</td>
     </tr>`;
   $('#app').innerHTML = `
@@ -93,7 +107,7 @@ window.render = v => {
       <thead><tr><th>Etapa</th><th>Tu %</th><th class="you r">${rev ? 'Necesitas con tus %' : 'Con tus %'}</th><th class="mkt">% mercado</th><th class="mkt r">${rev ? 'Necesitas con mercado' : 'Con % de mercado'}</th></tr></thead>
       <tbody>
         ${rows.map(row).join('')}
-        <tr class="cap"><td colspan="2">Resultado</td><td class="you r">Tú</td><td></td><td class="mkv r">Mercado</td></tr>
+        <tr class="cap"><td colspan="2">Resultado</td><td class="you r">Tú</td><td class="pm"></td><td class="mkv r">Mercado</td></tr>
         ${[0,1,2,3,4].map(rs).join('')}
       </tbody>
     </table></div>
