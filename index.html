@@ -4,580 +4,352 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Proyección de números del lanzamiento · Criver</title>
-<meta name="description" content="Cambia la inversión, el costo por registro, el ticket y cada % del embudo, y mira cuántas ventas, cuánta facturación y qué ROAS te da. Y al revés: desde la meta de facturación.">
 <meta name="robots" content="noindex">
-<meta property="og:title" content="Proyección de números del lanzamiento · Criver">
-<meta property="og:description" content="Cambia los montos y los % del embudo y todo se recalcula.">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" type="image/png" href="./favicon-32.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{
-  --ink:#0B1220; --g1:#475467; --g2:#98A2B3; --g3:#D0D5DD; --line:#E9EDF3; --soft:#F6F8FB;
-  --tint:#EFF4FF; --in:#EAF3FF; --acc:#2563EB; --acc2:#1D4ED8; --navy:#1E3A8A;
-  --r:16px;
-}
+:root{--ink:#0B1220;--g1:#475467;--g2:#8A94A6;--line:#E9EDF3;--in:#EAF3FF;--acc:#2563EB;--acc2:#1D4ED8;--navy:#0B1633}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;color:var(--ink);background:#F3F5F9;
-  -webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1,"cv11" 1;line-height:1.45}
-h1,h2,h3{font-weight:500;margin:0;letter-spacing:-.02em}
-button{font:inherit;color:inherit;cursor:pointer}
-input{font:inherit;color:inherit}
-.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+  -webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1;line-height:1.4}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input:focus-visible{outline:0}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
 
-/* ---------- Hoja azul de arriba ---------- */
-.hero{position:relative;overflow:hidden;color:#fff;padding:26px 0 132px;
-  background:linear-gradient(135deg,#3182F2 0%,#1B57C8 45%,#10388E 100%)}
-.aur{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none}
-.a1{width:520px;height:520px;left:-140px;top:-220px;background:#5AA9FF;animation:f1 18s ease-in-out infinite alternate}
-.a2{width:460px;height:460px;right:-120px;top:-60px;background:#1E40AF;animation:f2 22s ease-in-out infinite alternate}
-.a3{width:380px;height:380px;left:42%;bottom:-260px;background:#60A5FA;opacity:.35;animation:f3 26s ease-in-out infinite alternate}
-@keyframes f1{to{transform:translate(160px,90px) scale(1.1)}}
-@keyframes f2{to{transform:translate(-140px,70px) scale(.92)}}
-@keyframes f3{to{transform:translate(-120px,-60px) scale(1.15)}}
+/* cabecera azul */
+.hero{position:relative;overflow:hidden;color:#fff;padding:24px 0 116px;background:linear-gradient(135deg,#3182F2 0%,#1B57C8 45%,#10388E 100%)}
+.aur{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;pointer-events:none}
+.a1{width:520px;height:520px;left:-140px;top:-240px;background:#5AA9FF;animation:f1 18s ease-in-out infinite alternate}
+.a2{width:460px;height:460px;right:-120px;top:-120px;background:#1E40AF;animation:f2 22s ease-in-out infinite alternate}
+@keyframes f1{to{transform:translate(160px,80px) scale(1.1)}}
+@keyframes f2{to{transform:translate(-140px,60px) scale(.92)}}
 @media (prefers-reduced-motion:reduce){.aur{animation:none}}
 .hero .wrap{position:relative;z-index:1}
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:56px}
-.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:500;letter-spacing:-.01em;color:#fff;text-decoration:none}
-.criver-logo{width:34px;aspect-ratio:320/260;display:block;background:#fff;
-  -webkit-mask:url("criver-mask.png") center/contain no-repeat;mask:url("criver-mask.png") center/contain no-repeat}
-.dolar{display:flex;align-items:center;gap:8px;font-size:14px;color:rgba(255,255,255,.8);
-  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:7px 12px}
-.dolar b{font-weight:500;color:#fff}
-.dolar input{width:64px;background:transparent;border:0;outline:0;color:#fff;font-size:15px;font-weight:500}
-.eyebrow{font-size:14px;color:rgba(255,255,255,.75);margin-bottom:12px}
-.hero h1{font-size:clamp(34px,5vw,54px);line-height:1.04;max-width:760px}
-.lead{font-size:17px;color:rgba(255,255,255,.86);max-width:700px;margin:18px 0 0}
-.lead2{font-size:15px;color:rgba(255,255,255,.7);max-width:700px;margin:8px 0 0}
-.tabs{display:flex;gap:6px;margin-top:36px;padding:5px;background:rgba(8,20,60,.22);border:1px solid rgba(255,255,255,.16);
-  border-radius:14px;width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.top{display:flex;align-items:center;gap:8px}
+.brand{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:500;margin-right:auto}
+.logo{width:31px;aspect-ratio:320/260;background:#fff;-webkit-mask:url("./criver-mask.png") center/contain no-repeat;mask:url("./criver-mask.png") center/contain no-repeat}
+.hero h1{font-size:clamp(32px,4.6vw,46px);line-height:1.06;font-weight:500;letter-spacing:-.025em;margin:28px 0 0;text-wrap:balance}
+.lead{font-size:17px;color:rgba(255,255,255,.84);margin:8px 0 0}
+.glass{background:rgba(8,20,60,.22);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:4px;display:flex;gap:2px}
+.glass button{border:0;background:transparent;color:rgba(255,255,255,.85);border-radius:9px;padding:7px 12px;font-size:14px;white-space:nowrap}
+.glass button:hover{background:rgba(255,255,255,.1)}
+.glass button[aria-pressed="true"],.glass button[aria-selected="true"]{background:#fff;color:var(--acc2)}
+.glass button:focus-visible{outline-color:#fff}
+.tabs{margin-top:22px;width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
-.tab{border:0;background:transparent;color:rgba(255,255,255,.8);padding:10px 16px;border-radius:10px;font-size:15px;white-space:nowrap;transition:background .15s,color .15s}
-.tab:hover{color:#fff;background:rgba(255,255,255,.08)}
-.tab[aria-selected="true"]{background:#fff;color:var(--acc2)}
+.tabs button{padding:9px 15px;font-size:15px}
 
-/* ---------- Papel blanco ---------- */
-.paper{max-width:1160px;margin:-92px auto 0;padding:0 28px 64px;position:relative;z-index:2}
-.sheet{background:#fff;border-radius:24px;box-shadow:0 1px 2px rgba(16,24,40,.05),0 20px 48px -12px rgba(16,24,40,.14);padding:40px 44px 44px}
-.head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
-.head h2{font-size:32px}
-.desc{color:var(--g1);font-size:16px;margin:8px 0 0;max-width:640px}
-.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.seg{display:flex;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:3px}
-.seg button{border:0;background:transparent;padding:7px 12px;border-radius:9px;font-size:14px;color:var(--g1)}
-.seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(16,24,40,.08)}
-.btn{border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 14px;font-size:14px;color:var(--ink);transition:border-color .15s,background .15s}
-.btn:hover{border-color:var(--g3);background:var(--soft)}
-.btn.pri{border-color:transparent;background:var(--acc);color:#fff}
-.btn.pri:hover{background:var(--acc2)}
+/* hoja blanca */
+.paper{margin-top:-84px;position:relative;z-index:2;padding-bottom:48px}
+.sheet{background:#fff;border-radius:24px;box-shadow:0 1px 2px rgba(16,24,40,.05),0 20px 48px -12px rgba(16,24,40,.14);padding:22px 40px 18px}
+.mode{display:flex;justify-content:center;gap:28px;margin-bottom:20px}
+.mode button{border:0;background:none;padding:6px 0;font-size:16px;color:var(--g2);border-bottom:2px solid transparent}
+.mode button:hover{color:var(--g1)}
+.mode button[aria-pressed="true"]{color:var(--ink);border-color:var(--acc)}
 
-.sec{margin-top:36px}
-.sec-t{font-size:13px;color:var(--g2);margin-bottom:12px}
-.inputs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.inputs.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-.field{background:var(--in);border:1px solid transparent;border-radius:var(--r);padding:14px 16px 13px;display:block;cursor:text;transition:border-color .15s,background .15s,box-shadow .15s}
-.field:hover{border-color:#C7DBFF}
-.field:focus-within{background:#fff;border-color:var(--acc);box-shadow:0 0 0 4px rgba(37,99,235,.12)}
-.field .l{font-size:13px;color:var(--g1)}
-.field .v{display:flex;align-items:baseline;gap:6px;color:var(--acc2);margin-top:6px}
-.field .pre{font-size:18px;opacity:.75}
-.field .suf{font-size:18px;opacity:.75}
-.field input[data-k="x"]{flex:0 0 auto;width:3ch;field-sizing:content;min-width:1ch}
-.field input{flex:1;width:100%;min-width:0;border:0;outline:0;background:transparent;font-size:28px;font-weight:500;letter-spacing:-.02em;color:var(--acc2);padding:0}
-.field .h{font-size:12.5px;color:var(--g2);margin-top:4px;min-height:18px}
+/* lo azul se edita */
+.in{display:inline-flex;align-items:baseline;justify-content:center;gap:5px;background:var(--in);border:1px solid transparent;border-radius:14px;color:var(--acc2);font-weight:500;cursor:text;transition:border-color .15s,background .15s,box-shadow .15s}
+.in:hover{border-color:#BFD6FF}
+.in:focus-within{background:#fff;border-color:var(--acc);box-shadow:0 0 0 4px rgba(37,99,235,.12)}
+.fit{display:inline-grid}
+.fit::after{content:attr(data-v);visibility:hidden;white-space:pre;grid-area:1/1;min-width:1ch}
+.fit input{grid-area:1/1;width:100%;min-width:0;border:0;outline:0;background:transparent;padding:0;font-weight:500;letter-spacing:inherit;text-align:center}
 
-/* embudo */
-.fn{border-top:1px solid var(--line)}
-.row{display:grid;grid-template-columns:150px minmax(0,1fr) 100px 150px;column-gap:18px;align-items:center}
-.row.st .barw{grid-column:2/4}
-.row.hd{font-size:12.5px;color:var(--g2);padding:12px 0 10px}
-.row.st{padding:6px 0}
-.row.side{padding:12px 0}
-.row.side .nm{font-size:15px;color:var(--g1)}
-.row.side .num{font-size:18px;color:var(--ink)}
-.row.side .note{font-size:13px;color:var(--g2)}
-.row.side.top{border-bottom:1px dashed var(--line);margin-bottom:6px}
-.row.side.bot{border-top:1px dashed var(--line);margin-top:6px}
-.nm{font-size:17px;font-weight:500}
-.barw{height:42px;position:relative}
-.bar{height:100%;min-width:max-content;border-radius:11px;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:flex-end;
-  padding:0 14px;font-size:19px;font-weight:500;letter-spacing:-.01em;transition:width .35s cubic-bezier(.2,.8,.2,1)}
-.bar.last{background:var(--navy)}
-.row.cn{padding:2px 0}
-.cn .ar{color:var(--g3);font-size:18px;padding-left:4px}
-.cn .tx{display:flex;align-items:center;gap:10px;color:var(--g1);font-size:14px;line-height:1.3}
-.cn .tx .pct{flex:0 0 auto}
-.cn .tx span:last-child{min-width:0}
-.pct{display:inline-flex;align-items:center;background:var(--in);border:1px solid transparent;border-radius:10px;padding:5px 10px;color:var(--acc2);font-size:16px;font-weight:500;cursor:text;transition:border-color .15s,background .15s,box-shadow .15s}
-.pct:hover{border-color:#C7DBFF}
-.pct:focus-within{background:#fff;border-color:var(--acc);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
-.pct input{width:3.2em;border:0;outline:0;background:transparent;text-align:right;font-weight:500;color:inherit;padding:0}
-.pct span{margin-left:2px;opacity:.8}
-.pct.mk{background:var(--soft);color:var(--g1)}
-.pct.mk:hover{border-color:var(--line)}
-.badge{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;padding:5px 10px;border-radius:8px;white-space:nowrap}
-.badge.up{background:#FEF3C7;color:#92400E}
-.badge.eq{background:var(--tint);color:var(--acc2)}
-.badge.dn{background:#F2F4F7;color:var(--g1)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.num{text-align:center;display:block}
+.num .l{display:block;font-size:14px;color:var(--g1);margin-bottom:8px}
+.num .in{display:flex;font-size:28px;letter-spacing:-.02em;padding:10px 12px}
 
-/* resultados */
-.res{margin-top:22px;background:var(--ink);color:#fff;border-radius:20px;padding:26px 28px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}
-.res .k{font-size:13px;color:#98A2B3}
-.res .v{font-size:31px;font-weight:500;letter-spacing:-.025em;margin-top:6px;line-height:1.1;overflow-wrap:anywhere}
-.res .s{font-size:13px;color:#98A2B3;margin-top:6px}
-.res .ok{color:#6EE7A0}
-.res .ko{color:#FCA5A5}
-.res .roasmin{display:inline-flex;align-items:center;gap:2px}
-.res .roasmin input{width:2.2em;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:6px;color:#fff;text-align:center;font-size:13px;padding:1px 2px;outline:0}
-.res .roasmin input:focus{border-color:#93C5FD}
-.mkt{margin-top:10px;border:1px solid var(--line);border-radius:16px;padding:16px 28px}
-.mkt .t{font-size:13px;color:var(--g2);margin-bottom:10px}
-.mkt .g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}
-.mkt .v{font-size:19px;font-weight:500;letter-spacing:-.01em}
-.mkt .k{font-size:12px;color:var(--g2);margin-bottom:2px}
+/* embudo centrado */
+.fun{margin:24px 0 22px}
+.st{display:grid;grid-template-columns:110px minmax(0,1fr) 110px;align-items:center}
+.st .nm{font-size:17px;font-weight:500}
+.st .b{height:43px;border-radius:12px;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:500;letter-spacing:-.01em;color:#fff}
+.b1{width:100%;background:#A9CBFB;color:var(--ink)!important}
+.b2{width:82%;background:#4C8DF0}
+.b3{width:62%;background:#2459C9}
+.b4{width:44%;background:var(--navy)}
+.go{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;height:42px;font-size:15px;color:var(--g1)}
+.go .ar{text-align:right;color:var(--g2)}
+.go .in{font-size:16px;border-radius:10px;padding:4px 10px;min-width:66px}
 
-.div{height:1px;background:var(--line);margin:52px 0 0}
-.rev-h h2{font-size:28px}
-.note2{font-size:13.5px;color:var(--g2);margin-top:10px}
+/* resultado */
+.res{background:var(--navy);color:#fff;border-radius:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:18px 12px 16px;text-align:center}
+.res .l{font-size:14px;color:#9FB3D9}
+.res .v{font-size:36px;font-weight:500;letter-spacing:-.025em;line-height:1.15;margin-top:2px}
+.res .main .v{color:#7DB2FF}
+.ok{font-size:13.5px;color:#6EE7A0}
+.ok.no{color:#FCA5A5}
 
-.src{display:grid;grid-template-columns:240px 1fr;border-top:1px solid var(--line)}
-.src div{padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px}
-.src .a{font-weight:500}
-.src .b{color:var(--g1)}
+/* detalle, cerrado de entrada */
+.more{margin-top:16px}
+.more summary{list-style:none;cursor:pointer;text-align:center;font-size:14.5px;color:var(--g1);padding:8px;border-radius:10px}
+.more summary::-webkit-details-marker{display:none}
+.more summary:hover{color:var(--ink)}
+.more summary::after{content:" +"}
+.more[open] summary::after{content:" −"}
+.dl{border-top:1px solid var(--line);margin-top:8px}
+.dr{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(90px,auto);gap:16px;align-items:center;min-height:50px;border-bottom:1px solid var(--line);font-size:15.5px}
+.dr:last-child{border-bottom:0}
+.dr .t{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--g1)}
+.dr .in{font-size:15px;border-radius:10px;padding:4px 10px;min-width:62px}
+.dr .r{text-align:right;font-weight:500;font-size:17px}
 
-footer{max-width:1160px;margin:0 auto;padding:0 28px 48px;color:var(--g2);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer{text-align:center;font-size:13.5px;color:var(--g1);padding-top:20px}
+footer button{border:0;background:none;padding:4px;color:var(--g1);text-decoration:underline;text-underline-offset:3px;text-decoration-color:#C3CBD8}
+footer button:hover{color:var(--ink)}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:10;white-space:nowrap}
+#toast.on{opacity:1;transform:translate(-50%,0)}
 
-.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:10}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-
-@media (max-width:980px){
-  .inputs{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .res,.mkt .g{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
-@media (max-width:720px){
-  .wrap,.paper,footer{padding-left:16px;padding-right:16px}
-  .sheet{padding:26px 18px 30px;border-radius:20px}
-  .top{margin-bottom:36px}
-  .head h2{font-size:26px}
-  .inputs,.inputs.three{grid-template-columns:1fr}
-  .field input{font-size:26px}
-  .row{grid-template-columns:minmax(0,1fr) auto;row-gap:8px}
-  .row.hd{display:none}
-  .row.st .nm{grid-column:1/-1}
-  .row.st .barw{grid-column:1/-1}
-  .row.cn{padding:8px 0}
-  .row.cn .ar{display:none}
-  .row.cn .tx{grid-column:1/-1}
-  .row.cn .mkc::before{content:"Mercado ";font-size:12.5px;color:var(--g2);margin-right:4px}
-  .row.side .nm{grid-column:1/2}
-  .row.side .num{grid-column:2/3;text-align:right}
-  .row.side .mkc::before{content:"";}
-  .res,.mkt .g{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .res .v{font-size:23px}
-  .src{grid-template-columns:1fr}
-  .src .a{border-bottom:0;padding-bottom:0}
+@media (max-width:680px){
+  .wrap{padding:0 14px}
+  .hero{padding-top:18px}
+  .hero h1{margin-top:30px}
+  .sheet{padding:20px 16px 14px;border-radius:20px}
+  .mode{gap:22px;margin-bottom:18px}
+  .mode button{font-size:15px}
+  .nums{grid-template-columns:1fr;gap:8px}
+  .num{display:grid;grid-template-columns:minmax(0,1fr) 178px;align-items:center;text-align:left}
+  .num .l{margin:0;font-size:15px}
+  .num .in{font-size:21px;padding:9px 10px}
+  .fun{margin:24px 0 22px}
+  .st{grid-template-columns:minmax(0,1fr)}
+  .st .nm{display:none}
+  .st .b{gap:8px;font-size:20px}
+  .st .b::before{content:attr(data-n);font-size:15px;font-weight:400;letter-spacing:0;opacity:.85}
+  .b3{width:66%}.b4{width:52%}
+  .go{font-size:14px;gap:8px;line-height:1.2}
+  .res{grid-template-columns:1fr;padding:8px 18px;text-align:left}
+  .res>div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+  .res>div:last-child{border-bottom:0}
+  .res .v{font-size:25px;margin:0;text-align:right}
+  .res .ok{grid-column:1/-1;text-align:right}
+  .dr{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0}
+  .dr .t{grid-column:1/-1;grid-row:2}
 }
 </style>
 </head>
 <body>
-
 <header class="hero">
-  <div class="aur a1"></div><div class="aur a2"></div><div class="aur a3"></div>
+  <div class="aur a1"></div><div class="aur a2"></div>
   <div class="wrap">
     <div class="top">
-      <span class="brand"><span class="criver-logo" aria-hidden="true"></span>Criver</span>
-      <label class="dolar" title="Para pasar de pesos a dólares">Dólar <b>$</b><input id="dolar" inputmode="decimal" aria-label="Valor del dólar en pesos"></label>
+      <span class="brand"><span class="logo" aria-hidden="true"></span>Criver</span>
+      <div class="glass" id="cur" role="group" aria-label="Moneda"></div>
+      <div class="glass"><button data-act="link">Copiar link</button></div>
     </div>
-    <div class="eyebrow">Herramienta de Criver</div>
     <h1>Proyección de números del lanzamiento</h1>
-    <p class="lead">Cambia lo azul (montos y %) y todo se recalcula. Más abajo, al revés: de la meta de facturación a la inversión, con sus propios números. Cada oferta tiene su pestaña.</p>
-    <p class="lead2">El % de mercado son los números del curso. Si pones tu % sobre el mercado, te avisa con ▲.</p>
-    <nav class="tabs" id="tabs" role="tablist"></nav>
+    <p class="lead">Cambia lo azul y todo se recalcula.</p>
+    <div class="glass tabs" id="tabs" role="tablist" aria-label="Oferta"></div>
   </div>
 </header>
-
-<main class="paper"><div class="sheet" id="panel" role="tabpanel"></div></main>
-
-<footer>
-  <span>Criver · Proyección de números del lanzamiento</span>
-  <span>Tus cambios quedan guardados en este navegador. Para mandarle tus números a alguien, usa «Copiar link».</span>
-</footer>
-
-<div class="toast" id="toast"></div>
+<main class="wrap paper">
+  <section class="sheet" id="app"></section>
+  <footer>Tus cambios quedan guardados en este navegador. <button data-act="reset">Volver al ejemplo</button></footer>
+</main>
+<div id="toast" role="status"></div>
 
 <script>
-/* ===== Valores de ejemplo (los mismos de la planilla) ===== */
+/* Proyección de números del lanzamiento · Criver · versión simple.
+   Las fórmulas son las mismas de la planilla (ROUND y ROUNDUP(ROUND(x,6))). */
 const DEF = {
-  'webinar-13-1': {name:'Webinar 13/1', kind:'high', cur:'CLP', roasMin:3,
-    title:'Webinar del miércoles 13/1',
-    desc:'Clase del miércoles 13/1 a las 19:00 (Chile). Se vende en una llamada: registros → clase en vivo → agendan → compran. Ticket de USD 3.500 pasado a pesos.',
-    extra:[['Tu % en este webinar','Agenda 10 % y cierre 20 %: con 30 % de asistencia, es lo que dio el webinar del 15/12 (agendó el 3 % de los registros). Ese registro salió a $5.947.']],
-    fwd:{inv:2400000, cpr:6000, ticket:3580500, landing:.2, grupo:.5, p:[.3,.1,.2], m:[.3,.2,.3]},
-    rev:{meta:15000000, ticket:3580500, cpr:6000, landing:.2, grupo:.5, p:[.3,.1,.2], m:[.3,.2,.3]}},
+  'webinar-semanal': {name:'Webinar semanal', kind:'high', cur:'CLP', roasMin:3,
+    fwd:{inv:1400000, cpr:6000, ticket:3580500, landing:.2, grupo:.5, p:[.3,.1,.2]},
+    rev:{meta:10000000, ticket:3580500, cpr:6000, landing:.2, grupo:.5, p:[.3,.1,.2]}},
   'high': {name:'High ticket', kind:'high', cur:'USD', roasMin:3,
-    title:'High ticket',
-    desc:'Se vende en una llamada: registros → clase en vivo → agendan → compran.',
-    fwd:{inv:5000, cpr:5, ticket:1500, landing:.2, grupo:.5, p:[.3,.2,.3], m:[.3,.2,.3]},
-    rev:{meta:20000, ticket:1500, cpr:3, landing:.2, grupo:.5, p:[.25,.1,.4], m:[.3,.2,.3]}},
+    fwd:{inv:5000, cpr:5, ticket:1500, landing:.2, grupo:.5, p:[.3,.2,.3]},
+    rev:{meta:20000, ticket:1500, cpr:3, landing:.2, grupo:.5, p:[.25,.1,.4]}},
   'mid': {name:'Mid ticket', kind:'checkout', cur:'USD', roasMin:3,
-    title:'Mid ticket',
-    desc:'Se vende por checkout, sin llamada (hasta unos USD 1.000).',
-    fwd:{inv:1000, cpr:.5, ticket:297, landing:.3, grupo:.5, p:[.3,.08,.5], m:[.3,.06,.5]},
-    rev:{meta:100000, ticket:280, cpr:.4, landing:.3, grupo:.5, p:[.3,.08,.5], m:[.3,.06,.5]}},
+    fwd:{inv:1000, cpr:.5, ticket:297, landing:.3, grupo:.5, p:[.3,.08,.5]},
+    rev:{meta:100000, ticket:280, cpr:.4, landing:.3, grupo:.5, p:[.3,.08,.5]}},
   'low': {name:'Low ticket', kind:'checkout', cur:'USD', roasMin:3,
-    title:'Low ticket',
-    desc:'Checkout en vivo con ticket bajo (USD 1-500): necesita volumen y registros baratos.',
-    fwd:{inv:10000, cpr:.4, ticket:47, landing:.3, grupo:.5, p:[.3,.2,.8], m:[.3,.06,.5]},
-    rev:{meta:100000, ticket:97, cpr:1, landing:.3, grupo:.5, p:[.3,.06,.5], m:[.3,.06,.5]}},
-  'parcelas': {name:'Reserva de parcelas', kind:'reserva', cur:'CLP', roasMin:3, ticketLabel:'Precio de la parcela',
-    title:'Reserva de parcelas',
-    desc:'En vez de agendar, reservan; de los que reservan, unos 3 de cada 4 compran. En pesos chilenos.',
-    fwd:{inv:2000000, cpr:6000, ticket:65000000, landing:.3, grupo:.5, p:[.3,.05,.75], m:[.3,.05,.75]},
-    rev:{meta:650000000, ticket:65000000, cpr:6000, landing:.3, grupo:.5, p:[.3,.05,.75], m:[.3,.05,.75]}}
+    fwd:{inv:10000, cpr:.4, ticket:47, landing:.3, grupo:.5, p:[.3,.2,.8]},
+    rev:{meta:100000, ticket:97, cpr:1, landing:.3, grupo:.5, p:[.3,.06,.5]}},
+  'parcelas': {name:'Parcelas', kind:'reserva', cur:'CLP', roasMin:3, ticketLabel:'Precio de la parcela',
+    fwd:{inv:2000000, cpr:6000, ticket:65000000, landing:.3, grupo:.5, p:[.3,.05,.75]},
+    rev:{meta:650000000, ticket:65000000, cpr:6000, landing:.3, grupo:.5, p:[.3,.05,.75]}}
 };
-const ORDER = ['webinar-13-1','high','mid','low','parcelas'];
-const DOLAR_DEF = 1023;
-
-const SRC_BASE = [
-  ['Costo por registro','Curso: USD 1-4 es común; depende de tu nicho y país.'],
-  ['Landing · 30 %','Curso: de los clics, 30 % se registra (mínimo 20 %). Sirve para saber cuántos clics necesitas.'],
-  ['Se conecta al vivo · 30 %','Curso: asistencia de 25-30 % de los registros.']
-];
-const SRC_END = [['Grupo de WhatsApp · 50 %','Lanzamientos de Criver.'],['ROAS · 3x o más','Curso: bajo 2x es mala señal.']];
+const ORDER = ['webinar-semanal','high','mid','low','parcelas'];
 const KIND = {
-  high:{steps:['En vivo','Agendan','Compran'],
-    conn:['de los registros se conecta al vivo','de los que ven el vivo agenda','de las agendas compra'],
-    src:[['Agenda · 20 %','Curso: 15-20 % de los que ven el vivo (10 % si filtras mucho).'],['Compra de las agendas · 30 %','Curso: cierre de 20-30 %.']]},
-  checkout:{steps:['En vivo','Abren el checkout','Compran'],
-    conn:['de los registros se conecta al vivo','de los que ven el vivo abre el checkout','de los que abren el checkout compra'],
-    src:[['Checkout · 6 % y 50 %','Referencia de mercado: 6 % del vivo abre el checkout y 1-3 % del vivo compra (3 % es bien).']]},
-  reserva:{steps:['En vivo','Reservan','Compran'],
-    conn:['de los registros se conecta al vivo','de los que ven el vivo reserva','de los que reservan compra'],
-    src:[['Reserva · 5 % y 75 %','Lanzamientos inmobiliarios de Criver: de cada 4 reservas, unas 3 compran.']]}
+  high:    {steps:['Registros','En vivo','Agendan','Compran'],  go:['se conecta al vivo','agenda una llamada','compra']},
+  checkout:{steps:['Registros','En vivo','Checkout','Compran'], go:['se conecta al vivo','abre el checkout','compra']},
+  reserva: {steps:['Registros','En vivo','Reservan','Compran'], go:['se conecta al vivo','reserva','compra']}
 };
 
-/* ===== Estado ===== */
-const KEY = 'criver-proyeccion-v1';
+/* ---------- cálculos ---------- */
+const R = x => Math.round(+x.toFixed(9));
+const U = x => Math.ceil(+(+x).toFixed(6));
+function calcFwd(f){
+  const reg = f.cpr > 0 ? R(f.inv/f.cpr) : 0, clics = f.landing > 0 ? R(reg/f.landing) : 0;
+  const n1 = R(reg*f.p[0]), n2 = R(n1*f.p[1]), n3 = R(n2*f.p[2]), fact = n3*f.ticket;
+  return {clics, grupo:R(reg*f.grupo), n:[reg,n1,n2,n3], ventas:n3, inv:f.inv, fact,
+    roas: f.inv > 0 ? fact/f.inv : 0, cpv: n3 > 0 ? f.inv/n3 : null, cpe: n1 > 0 ? f.inv/n1 : null};
+}
+function calcRev(r){
+  const ventas = (r.meta > 0 && r.ticket > 0) ? U(r.meta/r.ticket) : 0;
+  const n2 = r.p[2] > 0 ? U(ventas/r.p[2]) : 0, n1 = r.p[1] > 0 ? U(n2/r.p[1]) : 0, reg = r.p[0] > 0 ? U(n1/r.p[0]) : 0;
+  const inv = reg*r.cpr, fact = ventas*r.ticket;
+  return {clics: r.landing > 0 ? U(reg/r.landing) : 0, grupo:R(reg*r.grupo), n:[reg,n1,n2,ventas], ventas, inv, fact,
+    roas: inv > 0 ? fact/inv : 0, cpv: ventas > 0 ? inv/ventas : null, cpe: n1 > 0 ? inv/n1 : null};
+}
+/* ===== Pintar ===== */
+
+/* ---------- estado ---------- */
+const KEY = 'criver-proyeccion-v3', MONEY = ['inv','meta','cpr','ticket'];
 const clone = o => JSON.parse(JSON.stringify(o));
-let S = {dolar:DOLAR_DEF, tabs:{}};
+const pick = d => ({cur:d.cur, roasMin:d.roasMin, fwd:clone(d.fwd), rev:clone(d.rev)});
+let S = {dolar:1023, mode:'fwd', tabs:{}}, cur = ORDER[0], open = false;
+const back = {};
 ORDER.forEach(id => S.tabs[id] = pick(DEF[id]));
-function pick(d){ return {cur:d.cur, roasMin:d.roasMin, fwd:clone(d.fwd), rev:clone(d.rev)}; }
-function sane(t, d){ // mezcla datos guardados con los de ejemplo, sin aceptar basura
+const okN = v => v !== null && v !== '' && isFinite(+v) && +v >= 0;
+function sane(t, d){
   const o = pick(d);
-  if(!t || typeof t!=='object') return o;
-  if(t.cur==='USD' || t.cur==='CLP') o.cur = t.cur;
-  if(isFinite(+t.roasMin)) o.roasMin = +t.roasMin;
-  ['fwd','rev'].forEach(b => {
-    if(!t[b]) return;
-    Object.keys(o[b]).forEach(k => {
-      if(Array.isArray(o[b][k])){ if(Array.isArray(t[b][k])) o[b][k] = o[b][k].map((v,i)=> isFinite(+t[b][k][i]) ? +t[b][k][i] : v); }
-      else if(isFinite(+t[b][k])) o[b][k] = +t[b][k];
-    });
-  });
+  if(!t || typeof t !== 'object') return o;
+  if(t.cur === 'USD' || t.cur === 'CLP') o.cur = t.cur;
+  if(okN(t.roasMin)) o.roasMin = +t.roasMin;
+  ['fwd','rev'].forEach(b => t[b] && Object.keys(o[b]).forEach(k => {
+    if(Array.isArray(o[b][k])){ if(Array.isArray(t[b][k])) o[b][k] = o[b][k].map((v,i) => okN(t[b][k][i]) ? +t[b][k][i] : v); }
+    else if(okN(t[b][k])) o[b][k] = +t[b][k];
+  }));
   return o;
 }
 try{
   const sv = JSON.parse(localStorage.getItem(KEY) || 'null');
-  if(sv){ if(isFinite(+sv.dolar) && +sv.dolar>0) S.dolar = +sv.dolar; ORDER.forEach(id => S.tabs[id] = sane(sv.tabs && sv.tabs[id], DEF[id])); }
+  if(sv){
+    if(+sv.dolar > 0) S.dolar = +sv.dolar;
+    if(sv.mode === 'rev') S.mode = 'rev';
+    ORDER.forEach(id => S.tabs[id] = sane(sv.tabs && sv.tabs[id], DEF[id]));
+  }
 }catch(e){}
 const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
-
-let cur = ORDER[0];
 function readHash(){
-  const h = decodeURIComponent(location.hash.slice(1));
-  if(!h) return;
-  const [id, b] = h.split(':');
+  const [id, b] = decodeURIComponent(location.hash.slice(1)).split(':');
   if(!DEF[id]) return;
   cur = id;
-  if(b){
-    try{
-      const j = JSON.parse(decodeURIComponent(escape(atob(b.replace(/-/g,'+').replace(/_/g,'/')))));
-      S.tabs[id] = sane(j.t, DEF[id]);
-      if(isFinite(+j.d) && +j.d>0) S.dolar = +j.d;
-      save();
-    }catch(e){}
-    history.replaceState(null,'','#'+id);
-  }
+  if(!b) return;
+  try{
+    const j = JSON.parse(decodeURIComponent(escape(atob(b.replace(/-/g,'+').replace(/_/g,'/')))));
+    S.tabs[id] = sane(j.t, DEF[id]);
+    if(+j.d > 0) S.dolar = +j.d;
+    if(j.m === 'rev' || j.m === 'fwd') S.mode = j.m;
+    save();
+  }catch(e){}
+  history.replaceState(null, '', '#' + id);
 }
-readHash();
-window.addEventListener('hashchange', () => { const before = cur; readHash(); tabsHTML(); render(); if(before !== cur) window.scrollTo({top:0}); });
 
-/* ===== Números ===== */
-const R = x => Math.round(+x.toFixed(9));            // ROUND de la planilla
-const U = x => Math.ceil(+(+x).toFixed(6));          // ROUNDUP(ROUND(x,6))
-const grp = s => s.replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+/* ---------- formato ---------- */
+const grp = s => s.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 function fnum(n, dec){
   if(!isFinite(n)) n = 0;
-  const neg = n < 0; n = Math.abs(n);
-  let [i,d] = n.toFixed(dec||0).split('.');
-  return (neg?'-':'') + grp(i) + (d && +d ? ','+d : '');
+  const [i, d] = Math.abs(n).toFixed(dec || 0).split('.');
+  return (n < 0 ? '-' : '') + grp(i) + (d && +d ? ',' + d : '');
 }
-function body(v, c){ return c==='CLP' ? fnum(Math.round(v)) : (Math.abs(v) < 100 && Math.round(v*100)%100 !== 0 ? fnum(v,2) : fnum(Math.round(v))); }
-function money(v, c){ return (c==='CLP' ? '$' : 'USD ') + body(v, c); }
-function pctTxt(p){ return String(+(p*100).toFixed(2)).replace('.',','); }
-function xTxt(r){ return (r < 10 ? r.toFixed(2) : r.toFixed(1)).replace('.',',') + 'x'; }
-function other(v, c){ // equivalencia en la otra moneda
-  if(!(v>0) || !(S.dolar>0)) return '';
-  return c==='CLP' ? '≈ USD ' + fnum(Math.round(v/S.dolar)) : '≈ $' + fnum(Math.round(v*S.dolar));
-}
+const body = (v, c) => c === 'USD' && Math.abs(v) < 100 && Math.round(v*100) % 100 !== 0 ? fnum(v, 2) : fnum(Math.round(v));
+const money = (v, c) => v == null ? '—' : (c === 'CLP' ? '$' : 'USD ') + body(v, c);
+const dec = (v, n) => String(+v.toFixed(n)).replace('.', ',');
+function xTxt(r, min){ const k = r < 10 ? 100 : 10; let v = Math.round(r*k)/k; if(r < min && v >= min) v = Math.floor(r*k)/k; return dec(v, 2) + 'x'; }
 function parseNum(s){
-  s = String(s).replace(/[^\d.,]/g,'');
-  if(!s) return 0;
-  if(s.includes(',')) s = s.replace(/\./g,'').replace(',', '.');
-  else { const p = s.split('.'); if(!(p.length === 2 && p[1].length !== 3)) s = s.replace(/\./g,''); }
+  s = String(s).replace(/[^\d.,]/g, '');
+  if(s.includes(',')) s = s.replace(/\./g, '').replace(',', '.');
+  else { const p = s.split('.'); if(!(p.length === 2 && p[1].length !== 3)) s = s.replace(/\./g, ''); }
   const n = parseFloat(s); return isFinite(n) ? n : 0;
 }
-function vs(p, m){
-  if(!(m>0)) return ['dn',''];
-  if(p > m*1.1) return ['up','▲ sobre mercado'];
-  if(p < m*0.9) return ['dn','▼ bajo mercado'];
-  return ['eq','● en mercado'];
+
+/* ---------- pintar ---------- */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const T = () => S.tabs[cur];
+const getP = p => p === 'dolar' ? S.dolar : p.split('.').reduce((o,k) => o[k], T());
+function setP(p, v){ if(p === 'dolar'){ if(v > 0) S.dolar = v; return; } const k = p.split('.'), l = k.pop(); k.reduce((o,x) => o[x], T())[l] = v; }
+function show(p, k){ const v = getP(p); return k === 'pct' ? dec(v*100, 2) : k === 'x' ? dec(v, 2) : k === 'clp' ? fnum(v, 2) : body(v, T().cur); }
+const box = (p, k, label) => {
+  const pre = k === 'money' ? (T().cur === 'CLP' ? '$' : 'USD') : k === 'clp' ? '$' : '';
+  return `<label class="in">${pre ? `<span>${pre}</span>` : ''}<span class="fit"><input size="1" inputmode="decimal" autocomplete="off" aria-label="${label}" data-p="${p}" data-k="${k}"></span>${k === 'pct' ? '<span>%</span>' : k === 'x' ? '<span>x</span>' : ''}</label>`;
+};
+const size = i => i.parentNode.dataset.v = i.value || '0';
+
+function draw(){
+  const d = DEF[cur], t = T(), K = KIND[d.kind], m = S.mode, rev = m === 'rev', tl = d.ticketLabel || 'Ticket de la oferta';
+  $('#tabs').innerHTML = ORDER.map(id => `<button role="tab" data-tab="${id}" aria-selected="${id === cur}">${DEF[id].name}</button>`).join('');
+  $('#cur').innerHTML = ['USD','CLP'].map(c => `<button data-cur="${c}" aria-pressed="${t.cur === c}">${c}</button>`).join('');
+  const num = (p, l) => `<div class="num"><span class="l">${l}</span>${box(m + '.' + p, 'money', l)}</div>`;
+  const go = i => `<div class="go"><span class="ar" aria-hidden="true">↓</span>${box(`${m}.p.${i}`, 'pct', K.go[i])}<span>${K.go[i]}</span></div>`;
+  const st = i => `<div class="st"><span class="nm">${K.steps[i]}</span><div class="b b${i+1}" data-n="${K.steps[i]}" data-o="n${i}"></div></div>`;
+  const out = (id, l, main) => `<div class="${main ? 'main' : ''}"><div class="l">${l}</div><div class="v" data-o="${id}"></div>${id === 'roas' ? '<div data-o="ok"></div>' : ''}</div>`;
+  const dr = (l, mid, id) => `<div class="dr"><span>${l}</span><span class="t">${mid}</span><span class="r">${id ? `<span data-o="${id}"></span>` : ''}</span></div>`;
+  $('#app').innerHTML = `
+    <div class="mode" role="group" aria-label="Desde dónde partir">
+      <button data-mode="fwd" aria-pressed="${!rev}">Desde la inversión</button>
+      <button data-mode="rev" aria-pressed="${rev}">Desde la meta</button>
+    </div>
+    <div class="nums">${rev ? num('meta','Quiero facturar') + num('cpr','Costo por registro') + num('ticket', tl)
+                            : num('inv','Inversión en anuncios') + num('cpr','Costo por registro') + num('ticket', tl)}</div>
+    <div class="fun">${st(0)}${go(0)}${st(1)}${go(1)}${st(2)}${go(2)}${st(3)}</div>
+    <div class="res" aria-live="polite">${rev ? out('inv','Inversión que necesitas',1) + out('ventas','Ventas') + out('roas','ROAS')
+                            : out('ventas','Ventas') + out('fact','Facturación',1) + out('roas','ROAS')}</div>
+    <details class="more"${open ? ' open' : ''}><summary>Más detalle</summary><div class="dl">
+      ${dr('Clics en el anuncio', box(m + '.landing', 'pct', 'Se registra en la landing') + 'se registra', 'clics')}
+      ${dr('Grupo de WhatsApp', box(m + '.grupo', 'pct', 'Entra al grupo') + 'de los registros entra', 'grupo')}
+      ${dr('Costo por venta', '', 'cpv')}
+      ${dr('Costo por persona en vivo', '', 'cpe')}
+      ${rev ? dr('Facturas con esas ventas', '', 'fact') : ''}
+      ${dr('ROAS mínimo', box('roasMin', 'x', 'ROAS mínimo'), '')}
+      ${dr('Dólar para pasar de USD a CLP', box('dolar', 'clp', 'Valor del dólar'), '')}
+    </div></details>`;
+  $$('input[data-p]').forEach(i => { i.value = show(i.dataset.p, i.dataset.k); size(i); });
+  $('.more').addEventListener('toggle', e => open = e.target.open);
+  const a = $('#tabs [aria-selected="true"]'), bx = $('#tabs'); bx.scrollLeft = a.offsetLeft - (bx.clientWidth - a.offsetWidth)/2;
+  paint();
 }
-function barW(n, reg){
-  if(!(n>0)) return 2;
-  return Math.min(36, Math.max(8, Math.round(18*Math.log(n+1)/Math.log(Math.max(reg,2)+1))*2)) / 36 * 100;
+function paint(){
+  const t = T(), c = t.cur, r = S.mode === 'rev' ? calcRev(t.rev) : calcFwd(t.fwd);
+  const set = (k, v) => $$(`[data-o="${k}"]`).forEach(el => el.textContent = v);
+  r.n.forEach((v, i) => set('n' + i, fnum(v)));
+  set('ventas', fnum(r.ventas)); set('fact', money(r.fact, c)); set('inv', money(r.inv, c)); set('roas', xTxt(r.roas, t.roasMin));
+  set('clics', fnum(r.clics)); set('grupo', fnum(r.grupo)); set('cpv', money(r.cpv, c)); set('cpe', money(r.cpe, c));
+  const si = r.roas >= t.roasMin, ok = $('[data-o="ok"]');
+  ok.className = 'ok' + (si ? '' : ' no'); ok.textContent = (si ? '✓ pasa el ' : '✗ bajo el ') + dec(t.roasMin, 2) + 'x';
 }
 
-/* ===== Cálculos (iguales a las fórmulas de la planilla) ===== */
-function calcFwd(f){
-  const reg = f.cpr>0 ? R(f.inv/f.cpr) : 0;
-  const clics = f.landing>0 ? R(reg/f.landing) : 0;
-  const n1 = R(reg*f.p[0]), n2 = R(n1*f.p[1]), n3 = R(n2*f.p[2]);
-  const grupo = R(reg*f.grupo);
-  const fact = n3*f.ticket;
-  const m1 = R(reg*f.m[0]), m2 = R(m1*f.m[1]), m3 = R(m2*f.m[2]);
-  return {reg, clics, n:[reg,n1,n2,n3], grupo,
-    ventas:n3, fact, roas: f.inv>0 ? fact/f.inv : 0, cpv: n3>0 ? f.inv/n3 : null, cpe: n1>0 ? f.inv/n1 : null,
-    mk:{ventas:m3, fact:m3*f.ticket, roas: f.inv>0 ? m3*f.ticket/f.inv : 0, cpv: m3>0 ? f.inv/m3 : null, cpe: m1>0 ? f.inv/m1 : null}};
-}
-function calcRev(r){
-  const ventas = (r.meta>0 && r.ticket>0) ? U(r.meta/r.ticket) : 0;
-  const n2 = r.p[2]>0 ? U(ventas/r.p[2]) : 0;
-  const n1 = r.p[1]>0 ? U(n2/r.p[1]) : 0;
-  const reg = r.p[0]>0 ? U(n1/r.p[0]) : 0;
-  const clics = r.landing>0 ? U(reg/r.landing) : 0;
-  const grupo = R(reg*r.grupo);
-  const inv = reg*r.cpr, fact = ventas*r.ticket;
-  const m2 = r.m[2]>0 ? U(ventas/r.m[2]) : 0, m1 = r.m[1]>0 ? U(m2/r.m[1]) : 0, mreg = r.m[0]>0 ? U(m1/r.m[0]) : 0;
-  const minv = mreg*r.cpr;
-  return {reg, clics, n:[reg,n1,n2,ventas], grupo, ventas, inv, fact,
-    roas: inv>0 ? fact/inv : 0, cpv: ventas>0 ? inv/ventas : null,
-    mk:{ventas, inv:minv, fact, roas: minv>0 ? fact/minv : 0, cpv: ventas>0 ? minv/ventas : null}};
-}
-
-/* ===== Pintar ===== */
-const $ = (s, el=document) => el.querySelector(s);
-const $$ = (s, el=document) => [...el.querySelectorAll(s)];
-const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-
-function tabsHTML(){
-  $('#tabs').innerHTML = ORDER.map(id => `<button class="tab" role="tab" data-tab="${id}" aria-selected="${id===cur}">${esc(DEF[id].name)}</button>`).join('');
-}
-function field(path, label, kind, cls){
-  const t = S.tabs[cur];
-  const pre = kind==='money' ? (t.cur==='CLP' ? '$' : 'USD') : '';
-  return `<label class="field ${cls||''}"><div class="l">${label}</div>
-    <div class="v">${pre ? `<span class="pre">${pre}</span>` : ''}<input inputmode="decimal" data-p="${path}" data-k="${kind}" autocomplete="off">${kind==='x' ? '<span class="suf">x</span>' : ''}</div>
-    <div class="h" data-o="${path}.h"></div></label>`;
-}
-function pct(path, mk){ return `<label class="pct${mk?' mk':''}"><input inputmode="decimal" data-p="${path}" data-k="pct" autocomplete="off"><span>%</span></label>`; }
-
-function funnelHTML(b){
-  const d = DEF[cur], K = KIND[d.kind], names = ['Registros'].concat(K.steps);
-  const hd = `<div class="row hd"><div>Etapa</div><div>${b==='fwd' ? 'Personas en cada paso' : 'Lo que necesitas en cada paso'}</div><div>% mercado</div><div>Tu % vs. mercado</div></div>`;
-  const side = (nm, o, path, note, pos) => `<div class="row side ${pos}"><div class="nm">${nm}</div><div class="num" data-o="${b}.${o}"></div><div class="mkc">${pct(path)}</div><div class="note">${note}</div></div>`;
-  const stage = i => `<div class="row st"><div class="nm">${names[i]}</div><div class="barw"><div class="bar${i===3?' last':''}" data-bar="${b}.${i}"></div></div><div></div></div>`;
-  const conn = i => `<div class="row cn"><div class="ar">${b==='fwd'?'↓':'↑'}</div><div class="tx">${pct(b+'.p.'+i)}<span>${K.conn[i]}</span></div><div class="mkc">${pct(b+'.m.'+i, true)}</div><div><span class="badge" data-badge="${b}.${i}"></span></div></div>`;
-  let h = hd;
-  if(b==='fwd'){
-    h += side('Clics en el anuncio','clics', b+'.landing','conversión de la landing','top');
-    h += stage(0) + conn(0) + stage(1) + conn(1) + stage(2) + conn(2) + stage(3);
-  } else {
-    h += stage(3) + conn(2) + stage(2) + conn(1) + stage(1) + conn(0) + stage(0);
-    h += side('Clics en el anuncio','clics', b+'.landing','conversión de la landing','bot');
+/* pasa los montos de una moneda a otra; si no tocaste nada, al volver quedan igual */
+function setCur(c){
+  const t = T(); if(t.cur === c) return;
+  const now = JSON.stringify([t.fwd, t.rev, S.dolar]), b = back[cur], from = clone(t);
+  if(b && b.now === now && b.from.cur === c){ S.tabs[cur] = b.from; delete back[cur]; }
+  else {
+    ['fwd','rev'].forEach(k => MONEY.forEach(f => { if(f in t[k]) t[k][f] = c === 'CLP' ? Math.round(t[k][f]*S.dolar) : +(t[k][f]/S.dolar).toFixed(2); }));
+    t.cur = c; back[cur] = {from, now:JSON.stringify([t.fwd, t.rev, S.dolar])};
   }
-  h += side('Grupo de WhatsApp','grupo', b+'.grupo','aparte: no cambia el embudo','bot');
-  return `<div class="fn">${h}</div>`;
+  save(); draw();
 }
 
-function render(){
-  const d = DEF[cur], t = S.tabs[cur], K = KIND[d.kind];
-  const tl = d.ticketLabel || 'Ticket de la oferta';
-  const src = SRC_BASE.concat(K.src, SRC_END, d.extra || []);
-  $('#panel').innerHTML = `
-    <div class="head">
-      <div><h2>${esc(d.title)}</h2><p class="desc">${esc(d.desc)}</p></div>
-      <div class="tools">
-        <div class="seg" role="group" aria-label="Moneda">
-          <button data-cur="USD" aria-pressed="${t.cur==='USD'}">USD</button><button data-cur="CLP" aria-pressed="${t.cur==='CLP'}">CLP</button>
-        </div>
-        <button class="btn" data-act="reset">Volver al ejemplo</button>
-        <button class="btn pri" data-act="link">Copiar link</button>
-      </div>
-    </div>
-
-    <div class="sec">
-      <div class="sec-t">Los números</div>
-      <div class="inputs">
-        ${field('fwd.inv','Inversión en anuncios','money')}
-        ${field('fwd.cpr','Costo por registro','money')}
-        ${field('fwd.ticket', tl,'money')}
-        ${field('roasMin','ROAS mínimo','x')}
-      </div>
-    </div>
-    <div class="sec">${funnelHTML('fwd')}
-      <div class="res">
-        <div><div class="k">Ventas</div><div class="v" data-o="fwd.ventas"></div></div>
-        <div><div class="k">Facturación</div><div class="v" data-o="fwd.fact"></div><div class="s" data-o="fwd.factO"></div></div>
-        <div><div class="k">ROAS</div><div class="v" data-o="fwd.roas"></div><div class="s" data-o="fwd.ok"></div></div>
-        <div><div class="k">Costo por venta</div><div class="v" data-o="fwd.cpv"></div></div>
-        <div><div class="k">Costo por persona en vivo</div><div class="v" data-o="fwd.cpe"></div></div>
-      </div>
-      <div class="mkt"><div class="t">Con los % de mercado</div><div class="g">
-        <div><div class="k">Ventas</div><div class="v" data-o="fwd.mk.ventas"></div></div>
-        <div><div class="k">Facturación</div><div class="v" data-o="fwd.mk.fact"></div></div>
-        <div><div class="k">ROAS</div><div class="v" data-o="fwd.mk.roas"></div></div>
-        <div><div class="k">Costo por venta</div><div class="v" data-o="fwd.mk.cpv"></div></div>
-        <div><div class="k">Costo por persona en vivo</div><div class="v" data-o="fwd.mk.cpe"></div></div>
-      </div></div>
-    </div>
-
-    <div class="div"></div>
-    <div class="sec rev-h">
-      <h2>Al revés: desde la meta de facturación</h2>
-      <p class="desc" data-o="rev.desc"></p>
-    </div>
-    <div class="sec">
-      <div class="sec-t">Los números</div>
-      <div class="inputs three">
-        ${field('rev.meta','Quiero facturar','money')}
-        ${field('rev.ticket', tl,'money')}
-        ${field('rev.cpr','Costo por registro','money')}
-      </div>
-      <div class="note2">Independiente del embudo de arriba: aquí cambias tus propios números y % (lo azul).</div>
-    </div>
-    <div class="sec">${funnelHTML('rev')}
-      <div class="res">
-        <div><div class="k">Ventas</div><div class="v" data-o="rev.ventas"></div></div>
-        <div><div class="k">Inversión que necesitas</div><div class="v" data-o="rev.inv"></div><div class="s" data-o="rev.invO"></div></div>
-        <div><div class="k">ROAS</div><div class="v" data-o="rev.roas"></div><div class="s" data-o="rev.ok"></div></div>
-        <div><div class="k">Costo por venta</div><div class="v" data-o="rev.cpv"></div></div>
-        <div><div class="k">Facturas con esas ventas</div><div class="v" data-o="rev.fact"></div></div>
-      </div>
-      <div class="mkt"><div class="t">Con los % de mercado</div><div class="g">
-        <div><div class="k">Ventas</div><div class="v" data-o="rev.mk.ventas"></div></div>
-        <div><div class="k">Inversión que necesitas</div><div class="v" data-o="rev.mk.inv"></div></div>
-        <div><div class="k">ROAS</div><div class="v" data-o="rev.mk.roas"></div></div>
-        <div><div class="k">Costo por venta</div><div class="v" data-o="rev.mk.cpv"></div></div>
-        <div><div class="k">Facturas con esas ventas</div><div class="v" data-o="rev.mk.fact"></div></div>
-      </div></div>
-    </div>
-
-    <div class="div"></div>
-    <div class="sec">
-      <h2 style="font-size:24px;margin-bottom:16px">De dónde sale el % de mercado</h2>
-      <div class="src">${src.map(([a,b]) => `<div class="a">${esc(a)}</div><div class="b">${esc(b)}</div>`).join('')}</div>
-    </div>`;
-  $$('#panel input[data-p]').forEach(fill);
-  update();
-}
-
-function getP(path){
-  const t = S.tabs[cur];
-  if(path==='roasMin') return t.roasMin;
-  return path.split('.').reduce((o,k) => o[k], t);
-}
-function setP(path, v){
-  const t = S.tabs[cur];
-  if(path==='roasMin'){ t.roasMin = v; return; }
-  const ks = path.split('.'), last = ks.pop();
-  ks.reduce((o,k) => o[k], t)[last] = v;
-}
-function fill(inp){
-  const v = getP(inp.dataset.p), k = inp.dataset.k;
-  inp.value = k==='pct' ? pctTxt(v) : k==='x' ? String(v).replace('.',',') : body(v, S.tabs[cur].cur);
-}
-
-function out(key, txt){ const el = $(`[data-o="${key}"]`, $('#panel')); if(el) el.textContent = txt; }
-function update(){
-  const t = S.tabs[cur], c = t.cur, f = calcFwd(t.fwd), r = calcRev(t.rev);
-  const M = v => v==null ? '—' : money(v, c);
-  // ayudas bajo los campos
-  out('fwd.inv.h', ''); out('fwd.cpr.h', ''); out('roasMin.h', 'para que el lanzamiento se pague');
-  out('fwd.ticket.h', other(t.fwd.ticket, c)); out('rev.ticket.h', other(t.rev.ticket, c));
-  out('rev.meta.h', other(t.rev.meta, c)); out('rev.cpr.h', '');
-  // adelante
-  out('fwd.clics', fnum(f.clics)); out('fwd.grupo', fnum(f.grupo));
-  f.n.forEach((n,i) => { const b = $(`[data-bar="fwd.${i}"]`); b.textContent = fnum(n); b.style.width = barW(n, f.reg)+'%'; });
-  out('fwd.ventas', fnum(f.ventas)); out('fwd.fact', M(f.fact)); out('fwd.factO', other(f.fact, c));
-  out('fwd.roas', xTxt(f.roas)); out('fwd.cpv', M(f.cpv)); out('fwd.cpe', M(f.cpe));
-  okLine('fwd.ok', f.roas, t.roasMin);
-  out('fwd.mk.ventas', fnum(f.mk.ventas)); out('fwd.mk.fact', M(f.mk.fact)); out('fwd.mk.roas', xTxt(f.mk.roas));
-  out('fwd.mk.cpv', M(f.mk.cpv)); out('fwd.mk.cpe', M(f.mk.cpe));
-  // al revés
-  out('rev.desc', `Para cuando el cliente dice «quiero facturar ${money(t.rev.meta, c)}»: pones la meta, el ticket, el costo por registro y cada %, y te dice cuántas ventas y registros necesitas, y cuánto invertir.`);
-  out('rev.clics', fnum(r.clics)); out('rev.grupo', fnum(r.grupo));
-  r.n.forEach((n,i) => { const b = $(`[data-bar="rev.${i}"]`); b.textContent = fnum(n); b.style.width = barW(n, r.reg)+'%'; });
-  out('rev.ventas', fnum(r.ventas)); out('rev.inv', M(r.inv)); out('rev.invO', other(r.inv, c));
-  out('rev.roas', xTxt(r.roas)); out('rev.cpv', M(r.cpv)); out('rev.fact', M(r.fact));
-  okLine('rev.ok', r.roas, t.roasMin);
-  out('rev.mk.ventas', fnum(r.mk.ventas)); out('rev.mk.inv', M(r.mk.inv)); out('rev.mk.roas', xTxt(r.mk.roas));
-  out('rev.mk.cpv', M(r.mk.cpv)); out('rev.mk.fact', M(r.mk.fact));
-  // badges
-  ['fwd','rev'].forEach(b => [0,1,2].forEach(i => {
-    const el = $(`[data-badge="${b}.${i}"]`); const [cl, tx] = vs(t[b].p[i], t[b].m[i]);
-    el.className = 'badge ' + cl; el.textContent = tx;
-  }));
-}
-function okLine(key, roas, min){
-  const el = $(`[data-o="${key}"]`); const pass = roas >= min;
-  el.innerHTML = `<span class="${pass?'ok':'ko'}">${pass?'✓ pasa el':'✗ bajo el'} ${String(min).replace('.',',')}x</span>`;
-}
-
-/* ===== Eventos ===== */
+/* ---------- eventos ---------- */
 document.addEventListener('input', e => {
-  const inp = e.target;
-  if(inp.id === 'dolar'){ S.dolar = parseNum(inp.value); save(); update(); return; }
-  if(!inp.dataset.p) return;
-  let v = parseNum(inp.value);
-  if(inp.dataset.k === 'pct') v = v/100;
-  setP(inp.dataset.p, v); save(); update();
+  const i = e.target; if(!i.dataset.p) return;
+  const v = parseNum(i.value); setP(i.dataset.p, i.dataset.k === 'pct' ? v/100 : v); size(i); save(); paint();
 });
-document.addEventListener('focusout', e => {
-  const inp = e.target;
-  if(inp.id === 'dolar'){ inp.value = fnum(S.dolar, 2); return; }
-  if(inp.dataset && inp.dataset.p) fill(inp);
-});
-document.addEventListener('focusin', e => { if(e.target.matches('input')) setTimeout(() => e.target.select(), 0); });
-document.addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.matches('input')) e.target.blur(); });
+document.addEventListener('focusin', e => { if(e.target.dataset.p) setTimeout(() => e.target.select(), 0); });
+document.addEventListener('focusout', e => { const i = e.target; if(i.dataset.p){ i.value = show(i.dataset.p, i.dataset.k); size(i); } });
+document.addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.dataset.p) e.target.blur(); });
 document.addEventListener('click', e => {
-  const tb = e.target.closest('[data-tab]');
-  if(tb){ cur = tb.dataset.tab; history.replaceState(null,'','#'+cur); tabsHTML(); render(); return; }
-  const cb = e.target.closest('[data-cur]');
-  if(cb){ S.tabs[cur].cur = cb.dataset.cur; save(); render(); return; }
-  const ab = e.target.closest('[data-act]');
-  if(!ab) return;
-  if(ab.dataset.act === 'reset'){
-    if(confirm('¿Volver a los números de ejemplo de «' + DEF[cur].name + '»? Se borran los cambios de esta pestaña.')){
-      S.tabs[cur] = pick(DEF[cur]); save(); render(); toast('Listo: volvió al ejemplo');
-    }
-  }
-  if(ab.dataset.act === 'link'){
-    const b = btoa(unescape(encodeURIComponent(JSON.stringify({t:S.tabs[cur], d:S.dolar})))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-    const url = location.origin + location.pathname + '#' + cur + ':' + b;
-    const done = () => toast('Link copiado: abre esta pestaña con tus números');
-    if(navigator.clipboard) navigator.clipboard.writeText(url).then(done, () => prompt('Copia este link:', url));
-    else prompt('Copia este link:', url);
+  const b = e.target.closest('button'); if(!b) return;
+  if(b.dataset.tab){ cur = b.dataset.tab; history.replaceState(null, '', '#' + cur); draw(); }
+  else if(b.dataset.mode){ S.mode = b.dataset.mode; save(); draw(); }
+  else if(b.dataset.cur) setCur(b.dataset.cur);
+  else if(b.dataset.act === 'reset' && confirm('¿Volver a los números de ejemplo de «' + DEF[cur].name + '»?')){ S.tabs[cur] = pick(DEF[cur]); delete back[cur]; save(); draw(); }
+  else if(b.dataset.act === 'link'){
+    const h = btoa(unescape(encodeURIComponent(JSON.stringify({t:T(), d:S.dolar, m:S.mode})))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+    const url = location.origin + location.pathname + '#' + cur + ':' + h, ask = () => prompt('Copia este link:', url);
+    if(navigator.clipboard) navigator.clipboard.writeText(url).then(() => toast('Link copiado con tus números'), ask); else ask();
   }
 });
-let tt;
-function toast(m){ const el = $('#toast'); el.textContent = m; el.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('on'), 2200); }
-
-$('#dolar').value = fnum(S.dolar, 2);
-tabsHTML(); render();
+window.addEventListener('hashchange', () => { readHash(); draw(); });
+let tt; function toast(m){ const el = $('#toast'); el.textContent = m; el.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('on'), 2200); }
+readHash(); draw();
 </script>
 </body>
 </html>
