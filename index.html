@@ -86,6 +86,15 @@ input:focus-visible{outline:0}
 .ok{font-size:13.5px;color:#6EE7A0}
 .ok.no{color:#FCA5A5}
 
+/* números del mercado */
+.mk{margin-top:26px;border-top:1px solid var(--line);padding-top:20px}
+.mk h2{font-size:17px;font-weight:500;margin:0 0 14px;text-align:center}
+.mk dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0;text-align:center}
+.mk dt{font-size:14px;color:var(--g1)}
+.mk dd{margin:2px 0 0;font-size:22px;font-weight:500;letter-spacing:-.02em}
+.mk p{font-size:14px;color:var(--g1);text-align:center;margin:18px 0 10px}
+.mk .two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:560px;margin:0 auto}
+
 /* detalle, cerrado de entrada */
 .more{margin-top:16px}
 .more summary{list-style:none;cursor:pointer;text-align:center;font-size:14.5px;color:var(--g1);padding:8px;border-radius:10px}
@@ -129,6 +138,9 @@ footer button:hover{color:var(--ink)}
   .res>div:last-child{border-bottom:0}
   .res .v{font-size:25px;margin:0;text-align:right}
   .res .ok{grid-column:1/-1;text-align:right}
+  .mk dl,.mk .two{grid-template-columns:1fr;gap:8px;max-width:none}
+  .mk dl>div{display:flex;justify-content:space-between;align-items:baseline;text-align:left}
+  .mk dt{font-size:15px}.mk dd{font-size:18px;margin:0}
   .dr{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0}
   .dr .t{grid-column:1/-1;grid-row:2}
 }
@@ -180,6 +192,12 @@ const KIND = {
   checkout:{steps:['Registros','En vivo','Checkout','Compran'], go:['se conecta al vivo','abre el checkout','compra']},
   reserva: {steps:['Registros','En vivo','Reservan','Compran'], go:['se conecta al vivo','reserva','compra']}
 };
+
+/* promedios del mercado para ofertas que se venden por llamada (Cris, 28/12/2026) */
+const MARKET = `<section class="mk"><h2>Números del mercado</h2>
+  <dl><div><dt>Se conectan al vivo</dt><dd>20 a 30 %</dd></div><div><dt>Agendan</dt><dd>10 a 20 %</dd></div><div><dt>Compran</dt><dd>20 a 30 %</dd></div></dl>
+  <p>Costo por registro: depende de tu filtro</p>
+  <dl class="two"><div><dt>B2C</dt><dd>USD 0,5 a 1</dd></div><div><dt>B2B</dt><dd>USD 2 a 4</dd></div></dl></section>`;
 
 /* ---------- cálculos ---------- */
 const R = x => Math.round(+x.toFixed(9));
@@ -291,6 +309,7 @@ function draw(){
     <div class="fun">${st(0)}${go(0)}${st(1)}${go(1)}${st(2)}${go(2)}${st(3)}</div>
     <div class="res" aria-live="polite">${rev ? out('inv','Inversión que necesitas',1) + out('ventas','Ventas') + out('roas','ROAS')
                             : out('ventas','Ventas') + out('fact','Facturación',1) + out('roas','ROAS')}</div>
+    ${d.kind === 'high' ? MARKET : ''}
     <details class="more"${open ? ' open' : ''}><summary>Más detalle</summary><div class="dl">
       ${dr('Clics en el anuncio', box(m + '.landing', 'pct', 'Se registra en la landing') + 'se registra', 'clics')}
       ${dr('Grupo de WhatsApp', box(m + '.grupo', 'pct', 'Entra al grupo') + 'de los registros entra', 'grupo')}
