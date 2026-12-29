@@ -192,18 +192,14 @@ const DEF = {
   'mid': {name:'Mid ticket', kind:'checkout', cur:'USD', roasMin:3,
     fwd:{inv:1000, cpr:.5, ticket:297, landing:.3, grupo:.5, p:[.3,.06,.18]},
     rev:{meta:100000, ticket:280, cpr:.5, landing:.3, grupo:.5, p:[.3,.06,.18]}},
-  'low': {name:'Low ticket', kind:'checkout', cur:'USD', roasMin:3,
-    fwd:{inv:10000, cpr:.4, ticket:47, landing:.3, grupo:.5, p:[.3,.06,.18]},
-    rev:{meta:100000, ticket:97, cpr:.4, landing:.3, grupo:.5, p:[.3,.06,.18]}},
   'parcelas': {name:'Parcelas', kind:'reserva', cur:'CLP', roasMin:3, ticketLabel:'Precio de la parcela',
     fwd:{inv:2000000, cpr:11000, ticket:65000000, landing:.3, grupo:.5, p:[.3,.03,.7]},
     rev:{meta:650000000, ticket:65000000, cpr:11000, landing:.3, grupo:.5, p:[.3,.03,.7]}}
 };
 /* ejemplos anteriores al 29/12/2026: si alguien los tenía guardados sin tocar, pasan a los nuevos */
 const OLD = {mid: {fwd:{inv:1000, cpr:.5, ticket:297, landing:.3, grupo:.5, p:[.3,.08,.5]}, rev:{meta:100000, ticket:280, cpr:.4, landing:.3, grupo:.5, p:[.3,.08,.5]}},
-  low: {fwd:{inv:10000, cpr:.4, ticket:47, landing:.3, grupo:.5, p:[.3,.2,.8]}, rev:{meta:100000, ticket:97, cpr:1, landing:.3, grupo:.5, p:[.3,.06,.5]}},
   parcelas: {fwd:{inv:2000000, cpr:6000, ticket:65000000, landing:.3, grupo:.5, p:[.3,.05,.75]}, rev:{meta:650000000, ticket:65000000, cpr:6000, landing:.3, grupo:.5, p:[.3,.05,.75]}}};
-const ORDER = ['webinar-semanal','high','mid','low','parcelas'];
+const ORDER = ['webinar-semanal','high','mid','parcelas'];
 const KIND = {
   high:    {steps:['Registros','En vivo','Agendan','Compran'],  go:['se conecta al vivo','agenda una llamada','compra']},
   checkout:{steps:['Registros','En vivo','Checkout','Compran'], go:['se conecta al vivo','abre el checkout','compra']},
@@ -236,8 +232,6 @@ const INFO = {
   b2b:['B2B','Le vendes a negocios. El público es más específico, así que el registro suele costar más.'],
   mkcompra:['Compran','Personas que terminan la compra. El % es sobre los que abrieron el checkout. La mayoría compra después, con seguimiento por WhatsApp o llamada.'],
   mkparcela:['Compran','Reservas que terminan en la compra de la parcela. El % es sobre los que reservaron.'],
-  masivo:['Público masivo','Temas que le sirven a mucha gente, como cocina, salud o dinero. Por eso el registro cuesta poco.'],
-  directo:['Venta directa, sin clase','El anuncio lleva a la página de venta y la persona compra ahí mismo. Sirve para ofertas de precio bajo.'],
   regtodos:['Todos los registros','Costo de cada persona que se registra, tenga o no el dinero para comprar.'],
   calif:['Con pie disponible','Costo de cada registro que además dice que tiene el pie para comprar.']
 };
@@ -255,9 +249,6 @@ const MARKET = {
   'webinar-semanal': MK_HIGH,
   high: MK_HIGH,
   mid: market(MK_CHECKOUT, MK_FILTRO),
-  low: market(MK_CHECKOUT,
-    `<p>Costo por registro${info('cpr')}</p>`, mkRow([['Público masivo','masivo','USD 0,2 a 0,7']], 1).replace('class="two"','class="one"'),
-    `<p>Si vendes directo, sin clase${info('directo')}</p>`, mkRow([['Costo por venta','cpv','USD 8 a 15'],['ROAS','roas','1,5 a 4x']], 1)),
   parcelas: market(mkRow([['Se conectan al vivo','vivo','20 a 30 %'],['Reservan','reservan','2 a 5 %'],['Compran','mkparcela','Cerca de 70 %']]),
     `<p>Costo por registro${info('cpr')}</p>`, mkRow([['Todos','regtodos','$6.000 a 11.000'],['Con pie disponible','calif','$15.000 a 22.000']], 1))
 };
