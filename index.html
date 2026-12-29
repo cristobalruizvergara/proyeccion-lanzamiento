@@ -190,15 +190,19 @@ const DEF = {
     fwd:{inv:5000, cpr:5, ticket:1500, landing:.2, grupo:.5, p:[.3,.2,.3]},
     rev:{meta:20000, ticket:1500, cpr:3, landing:.2, grupo:.5, p:[.25,.1,.4]}},
   'mid': {name:'Mid ticket', kind:'checkout', cur:'USD', roasMin:3,
-    fwd:{inv:1000, cpr:.5, ticket:297, landing:.3, grupo:.5, p:[.3,.08,.5]},
-    rev:{meta:100000, ticket:280, cpr:.4, landing:.3, grupo:.5, p:[.3,.08,.5]}},
+    fwd:{inv:1000, cpr:.5, ticket:297, landing:.3, grupo:.5, p:[.3,.06,.18]},
+    rev:{meta:100000, ticket:280, cpr:.5, landing:.3, grupo:.5, p:[.3,.06,.18]}},
   'low': {name:'Low ticket', kind:'checkout', cur:'USD', roasMin:3,
-    fwd:{inv:10000, cpr:.4, ticket:47, landing:.3, grupo:.5, p:[.3,.2,.8]},
-    rev:{meta:100000, ticket:97, cpr:1, landing:.3, grupo:.5, p:[.3,.06,.5]}},
+    fwd:{inv:10000, cpr:.4, ticket:47, landing:.3, grupo:.5, p:[.3,.06,.18]},
+    rev:{meta:100000, ticket:97, cpr:.4, landing:.3, grupo:.5, p:[.3,.06,.18]}},
   'parcelas': {name:'Parcelas', kind:'reserva', cur:'CLP', roasMin:3, ticketLabel:'Precio de la parcela',
-    fwd:{inv:2000000, cpr:6000, ticket:65000000, landing:.3, grupo:.5, p:[.3,.05,.75]},
-    rev:{meta:650000000, ticket:65000000, cpr:6000, landing:.3, grupo:.5, p:[.3,.05,.75]}}
+    fwd:{inv:2000000, cpr:11000, ticket:65000000, landing:.3, grupo:.5, p:[.3,.03,.7]},
+    rev:{meta:650000000, ticket:65000000, cpr:11000, landing:.3, grupo:.5, p:[.3,.03,.7]}}
 };
+/* ejemplos anteriores al 29/12/2026: si alguien los tenía guardados sin tocar, pasan a los nuevos */
+const OLD = {mid: {fwd:{inv:1000, cpr:.5, ticket:297, landing:.3, grupo:.5, p:[.3,.08,.5]}, rev:{meta:100000, ticket:280, cpr:.4, landing:.3, grupo:.5, p:[.3,.08,.5]}},
+  low: {fwd:{inv:10000, cpr:.4, ticket:47, landing:.3, grupo:.5, p:[.3,.2,.8]}, rev:{meta:100000, ticket:97, cpr:1, landing:.3, grupo:.5, p:[.3,.06,.5]}},
+  parcelas: {fwd:{inv:2000000, cpr:6000, ticket:65000000, landing:.3, grupo:.5, p:[.3,.05,.75]}, rev:{meta:650000000, ticket:65000000, cpr:6000, landing:.3, grupo:.5, p:[.3,.05,.75]}}};
 const ORDER = ['webinar-semanal','high','mid','low','parcelas'];
 const KIND = {
   high:    {steps:['Registros','En vivo','Agendan','Compran'],  go:['se conecta al vivo','agenda una llamada','compra']},
@@ -300,7 +304,11 @@ try{
   if(sv){
     if(+sv.dolar > 0) S.dolar = +sv.dolar;
     if(sv.mode === 'rev') S.mode = 'rev';
-    ORDER.forEach(id => S.tabs[id] = sane(sv.tabs && sv.tabs[id], DEF[id]));
+    ORDER.forEach(id => {
+      const s = sv.tabs && sv.tabs[id], o = OLD[id];
+      if(s && o && s.cur === DEF[id].cur) ['fwd','rev'].forEach(b => { if(s[b] && Object.keys(o[b]).every(k => String(s[b][k]) === String(o[b][k]))) delete s[b]; });
+      S.tabs[id] = sane(s, DEF[id]);
+    });
   }
 }catch(e){}
 const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
